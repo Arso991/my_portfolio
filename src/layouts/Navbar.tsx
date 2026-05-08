@@ -42,7 +42,11 @@ export const Navbar = () => {
           href="#"
           className="text-xl font-bold tracking-tight hover:text-primary"
         >
-          PM<span className="text-primary">.</span>
+          <img
+            src="/logo.png"
+            alt="Logo"
+            className="w-12 h-12 object-cover rounded-full border border-border"
+          />
         </a>
 
         {/* Desktop Nav */}

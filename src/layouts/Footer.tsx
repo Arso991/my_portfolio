@@ -23,7 +23,11 @@ export const Footer = () => {
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
             <a href="#" className="text-xl font-bold tracking-tight">
-              PM<span className="text-primary">.</span>
+              <img
+                src="/logo.png"
+                alt="Logo"
+                className="w-12 h-12 object-cover rounded-full border border-border"
+              />
             </a>
             <p className="text-sm text-muted-foreground mt-2">
               © {currentYear} Pedro Machado. All rights reserved.
