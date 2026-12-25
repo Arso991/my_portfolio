@@ -10,7 +10,6 @@ const fr = {
   navProjects: "Projets",
   contactCta: "Parler de votre projet",
   darkTheme: "Version sombre",
-  languageLabel: "Choix de la langue",
 
   // Home
   heroTitle: "Je conçois et construis votre site ou votre application.",
@@ -110,7 +109,6 @@ const en: Record<TextKey, string> = {
   navProjects: "Projects",
   contactCta: "Tell me about your project",
   darkTheme: "Dark version",
-  languageLabel: "Choose a language",
 
   heroTitle: "I design and build your website or your app.",
   heroText:

@@ -218,8 +218,16 @@ nav a:hover {
 .btn:active {
   transform: scale(0.965);
 }
+.btn.accent {
+  --btn: var(--pop);
+  --btnt: var(--night);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
 @media (hover: hover) {
-  .btn:hover::after {
+  .btn:not(:disabled):hover::after {
     clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
   }
 }

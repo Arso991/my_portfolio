@@ -1,8 +1,12 @@
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach } from "vitest";
+import { installIntersectionObserver } from "./intersection";
 import { setSystemDark } from "./media";
 
-beforeEach(() => setSystemDark(false));
+beforeEach(() => {
+  setSystemDark(false);
+  installIntersectionObserver();
+});
 
 afterEach(() => {
   cleanup();
