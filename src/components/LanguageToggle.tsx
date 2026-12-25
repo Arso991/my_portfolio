@@ -11,7 +11,7 @@ export const LanguageToggle = () => {
     <button
       onClick={handleToggle}
       className={`relative inline-flex items-center h-8 w-16 rounded-full border border-border transition-colors ${
-        language === "fr" ? "bg-white" : "bg-white"
+        language === "fr" ? "bg-surface" : "bg-surface"
       }`}
       aria-label="Toggle language"
       title={language === "fr" ? "Switch to English" : "Passer au français"}

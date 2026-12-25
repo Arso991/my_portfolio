@@ -1,6 +1,7 @@
-import { ArrowUpRight, GitCommit } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { AnimatedButton } from "../components/AnimatedButton";
 import { useLanguage } from "../hooks/useLanguage";
+import { FaGithub } from "react-icons/fa";
 
 const projects = [
   {
@@ -95,7 +96,7 @@ export const Projects = () => {
                     href={project.github}
                     className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
                   >
-                    <GitCommit className="w-5 h-5" />
+                    <FaGithub className="w-5 h-5" />
                   </a>
                 </div>
               </div>
