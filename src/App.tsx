@@ -6,6 +6,7 @@ import { Footer } from "./layouts/Footer";
 import { Header } from "./layouts/Header";
 import { LanguageProvider } from "./providers/LanguageProvider";
 import { ThemeProvider } from "./providers/ThemeProvider";
+import { Contact } from "./sections/Contact";
 import { Hero } from "./sections/Hero";
 import { Method } from "./sections/Method";
 import { Projects } from "./sections/Projects";
@@ -41,6 +42,7 @@ function Page() {
           onView={setView}
           error=""
         />
+        <Contact formRef={form} />
       </main>
       <Footer />
     </>
