@@ -6,7 +6,7 @@ test("un lien avec href, un bouton sinon", () => {
   render(
     <>
       <Button href="#contact">Écrire</Button>
-      <Button type="submit" disabled>
+      <Button type="submit" busy>
         Envoyer
       </Button>
     </>,
@@ -14,7 +14,8 @@ test("un lien avec href, un bouton sinon", () => {
   expect(screen.getByRole("link", { name: "Écrire" }).getAttribute("href")).toBe("#contact");
   const button = screen.getByRole<HTMLButtonElement>("button", { name: "Envoyer" });
   expect(button.type).toBe("submit");
-  expect(button.disabled).toBe(true);
+  expect(button.getAttribute("aria-disabled")).toBe("true");
+  expect(button.disabled).toBe(false);
 });
 
 test("la couleur part de l'endroit où le pointeur entre", () => {

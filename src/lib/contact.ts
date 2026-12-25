@@ -1,4 +1,3 @@
-import emailjs from "@emailjs/browser";
 import { translations, type TextKey } from "../i18n/translations";
 
 export type Kind = "site" | "shop" | "app" | "idea";
@@ -35,7 +34,13 @@ export function buildMessage({ kind, message }: ContactValues): string {
   return label ? `Type de projet : ${translations.fr[label]}\n\n${message}` : message;
 }
 
-/** Rejects when the message did not leave. */
+const ANSWER_LIMIT = 25_000;
+
+/**
+ * Sends through EmailJS, without its library: that one reads localStorage as soon as it loads,
+ * which leaves the whole page blank when the browser blocks site data.
+ * Rejects when the message did not leave, with a "TimeoutError" when nobody can tell.
+ */
 export async function sendContact(values: ContactValues): Promise<void> {
   if (values.trap) return;
 
@@ -44,10 +49,16 @@ export async function sendContact(values: ContactValues): Promise<void> {
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
   if (!service || !template || !publicKey) throw new Error("EmailJS settings are missing: see .env.local");
 
-  await emailjs.send(
-    service,
-    template,
-    { name: values.name.trim(), email: values.email.trim(), message: buildMessage(values) },
-    { publicKey },
-  );
+  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: service,
+      template_id: template,
+      user_id: publicKey,
+      template_params: { name: values.name.trim(), email: values.email.trim(), message: buildMessage(values) },
+    }),
+    signal: AbortSignal.timeout(ANSWER_LIMIT),
+  });
+  if (!response.ok) throw new Error(`EmailJS: ${response.status} ${await response.text()}`);
 }

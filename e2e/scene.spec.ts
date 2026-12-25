@@ -160,7 +160,13 @@ test("téléphone tourné pendant la méthode : rien ne déborde", async ({ page
     return [scrollWidth, clientWidth];
   });
   expect(scroll).toBe(client);
-  await expectInside(page, ".method .slot");
+  // So low a window strengthens the perspective: the model may leave its slot a little, never the window or its column.
+  const box = solidBox(await modelPicture(page));
+  const text = (await page.locator(".method .on").boundingBox())!;
+  expect(box.left).toBeGreaterThan(text.x + text.width);
+  expect(box.right).toBeLessThanOrEqual(844 - 8);
+  expect(box.top).toBeGreaterThanOrEqual(64);
+  expect(box.bottom).toBeLessThanOrEqual(390 - 8);
 });
 
 /** Right edge of each layer name on show, and where the window ends. */

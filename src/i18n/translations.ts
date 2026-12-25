@@ -97,6 +97,7 @@ const fr = {
   sent: "Merci, votre message est bien parti. Je vous réponds par e-mail.",
   sendFailed: "Votre message n'est pas parti. Réessayez, ou écrivez-moi directement à {email}.",
   sendFailedNoEmail: "Votre message n'est pas parti. Réessayez dans un moment.",
+  sendUnsure: "La connexion ne répond pas. Votre message n'est peut-être pas parti : réessayez dans un moment.",
   privacy: "Votre nom et votre e-mail servent uniquement à vous répondre.",
 
   // Footer
@@ -194,6 +195,7 @@ const en: Record<TextKey, string> = {
   sent: "Thank you, your message has been sent. I will reply by email.",
   sendFailed: "Your message was not sent. Try again, or write to me directly at {email}.",
   sendFailedNoEmail: "Your message was not sent. Please try again in a moment.",
+  sendUnsure: "The connection is not responding. Your message may not have been sent: please try again in a moment.",
   privacy: "Your name and email are only used to reply to you.",
 
   footer: "Arsène, developer",

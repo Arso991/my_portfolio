@@ -57,6 +57,12 @@ export function Method({ sectionRef, slotRef, state }: MethodProps) {
       behavior: prefersReducedMotion() ? "instant" : "smooth",
     });
 
+  // On small screens only the current step shows; the others are folded to one pixel.
+  // Reaching one with the keyboard or a screen reader opens it.
+  const openIfFolded = (button: HTMLElement, step: number) => {
+    if (button.closest("li")!.offsetHeight === 1) goTo(step);
+  };
+
   return (
     <section id="methode" className="method" ref={section}>
       <div className="pin">
@@ -65,7 +71,12 @@ export function Method({ sectionRef, slotRef, state }: MethodProps) {
           <ol className="acc steps" ref={list}>
             {STEP_TEXTS.map(([title, text], i) => (
               <li key={title} className={i === current ? "on" : undefined}>
-                <button type="button" aria-current={i === current ? "step" : undefined} onClick={() => goTo(i)}>
+                <button
+                  type="button"
+                  aria-current={i === current ? "step" : undefined}
+                  onClick={() => goTo(i)}
+                  onFocus={(event) => openIfFolded(event.currentTarget, i)}
+                >
                   {t(title)}
                 </button>
                 <div>

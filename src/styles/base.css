@@ -222,12 +222,12 @@ nav a:hover {
   --btn: var(--pop);
   --btnt: var(--night);
 }
-.btn:disabled {
+.btn[aria-disabled="true"] {
   opacity: 0.6;
   cursor: progress;
 }
 @media (hover: hover) {
-  .btn:not(:disabled):hover::after {
+  .btn:not([aria-disabled="true"]):hover::after {
     clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
   }
 }

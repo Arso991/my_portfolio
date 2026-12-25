@@ -27,6 +27,7 @@ test.describe("rien ne déborde, rien n'est coupé", () => {
             const texts = "h1, h2, h3, button, a, label span, legend, label, p, li";
             for (const element of document.querySelectorAll<HTMLElement>(texts)) {
               if (!element.checkVisibility({ visibilityProperty: true }) || element.closest(".trap")) continue;
+              if (element.closest("li")?.offsetHeight === 1) continue; // folded on purpose, for screen readers
               const box = element.getBoundingClientRect();
               const name = `${element.tagName} « ${element.textContent!.trim().slice(0, 40)} »`;
               if (box.left < -0.5 || box.right > clientWidth + 0.5) found.push(`${name} sort de l'écran`);
@@ -194,8 +195,10 @@ test("message sans réseau : on le dit, et rien n'est perdu", async ({ page, con
   await page.getByLabel("Votre e-mail").fill("ama@example.com");
   await page.getByLabel("Votre projet en quelques mots").fill("Une boutique pour mes tissus.");
   await context.setOffline(true); // nothing leaves this computer
-  await page.getByRole("button", { name: "Envoyer mon message" }).click();
+  await page.getByRole("button", { name: "Envoyer mon message" }).focus();
+  await page.keyboard.press("Enter");
   await expect(page.locator(".answer")).toContainText("Réessayez");
+  await expect(page.getByRole("button", { name: "Envoyer mon message" })).toBeFocused();
   await expect(page.getByLabel("Votre projet en quelques mots")).toHaveValue("Une boutique pour mes tissus.");
   await expect(page.getByRole("button", { name: "Envoyer mon message" })).toBeEnabled();
 });

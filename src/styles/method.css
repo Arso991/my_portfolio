@@ -72,6 +72,10 @@
     grid-row: 2;
     min-height: 262px;
   }
+}
+
+/* One step at a time. The others stay within reach of screen readers and of the keyboard. */
+@media (max-width: 860px), (max-height: 500px) {
   .steps {
     margin-top: 14px;
     border: 0;
@@ -79,11 +83,12 @@
   .steps li {
     border-bottom: 0;
   }
-  /* one step at a time: the others leave the keyboard order too */
   .steps li:not(.on) {
-    height: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
     overflow: hidden;
-    visibility: hidden;
+    clip-path: inset(50%);
   }
   .steps .on::before {
     bottom: auto;
@@ -91,5 +96,33 @@
   }
   .steps button {
     padding: 14px 0 6px;
+  }
+}
+
+/* A phone held sideways: the text beside the model, not above it. */
+@media (max-height: 500px) and (min-width: 500px) {
+  .pin {
+    padding: 72px var(--pad) 12px;
+    grid-template: minmax(0, 1fr) / minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+  }
+  .pin .text {
+    grid-area: 1 / 1;
+    min-height: 0;
+  }
+  .pin h2 {
+    font-size: 22px;
+  }
+  .pin .steps {
+    margin-top: 10px;
+  }
+  .pin .steps li p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .pin .slot {
+    grid-area: 1 / 2;
+    height: 100%;
+    margin-right: 5vw; /* so low a window strengthens the perspective: the model spreads a little */
   }
 }

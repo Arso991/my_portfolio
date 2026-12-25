@@ -1,18 +1,20 @@
-import emailjs from "@emailjs/browser";
 import { beforeEach, expect, test, vi } from "vitest";
 import { buildMessage, sendContact, validate } from "./contact";
 
-vi.mock("@emailjs/browser", () => ({ default: { send: vi.fn() } }));
-const send = vi.mocked(emailjs.send);
+const send = vi.fn<typeof fetch>();
 
 const ok = { kind: "shop", name: "Awa", email: "awa@exemple.com", message: "Vendre mes tissus", trap: "" } as const;
 
 beforeEach(() => {
-  send.mockReset().mockResolvedValue({ status: 200, text: "OK" });
+  send.mockReset().mockResolvedValue(new Response("OK"));
+  vi.stubGlobal("fetch", send);
   vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "service");
   vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", "template");
   vi.stubEnv("VITE_EMAILJS_PUBLIC_KEY", "key");
-  return () => vi.unstubAllEnvs();
+  return () => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  };
 });
 
 test("le type de projet ouvre le message, toujours en français", () =>
@@ -38,12 +40,33 @@ test("un robot piégé ne déclenche aucun envoi", async () => {
 
 test("variables attendues par le modèle EmailJS", async () => {
   await sendContact({ ...ok, name: " Awa ", email: " awa@exemple.com " });
-  expect(send.mock.calls[0]).toEqual([
-    "service",
-    "template",
-    { name: "Awa", email: "awa@exemple.com", message: buildMessage(ok) },
-    { publicKey: "key" },
-  ]);
+  const [url, request] = send.mock.calls[0];
+  expect(url).toBe("https://api.emailjs.com/api/v1.0/email/send");
+  expect(request).toMatchObject({ method: "POST", headers: { "Content-Type": "application/json" } });
+  expect(JSON.parse(request!.body as string)).toEqual({
+    service_id: "service",
+    template_id: "template",
+    user_id: "key",
+    template_params: { name: "Awa", email: "awa@exemple.com", message: buildMessage(ok) },
+  });
+});
+
+test("un refus d'EmailJS est un échec, avec sa raison pour Arsène", async () => {
+  send.mockResolvedValue(new Response("The service ID not found", { status: 400 }));
+  await expect(sendContact(ok)).rejects.toThrow("400 The service ID not found");
+});
+
+test("une connexion qui ne répond pas finit par rendre la main", async () => {
+  const limit = new AbortController();
+  const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValue(limit.signal);
+  send.mockImplementation(
+    (_, request) =>
+      new Promise((_, reject) => request!.signal!.addEventListener("abort", () => reject(request!.signal!.reason))),
+  );
+  const sending = sendContact(ok);
+  expect(timeout).toHaveBeenCalledWith(25_000);
+  limit.abort(new DOMException("too long", "TimeoutError"));
+  await expect(sending).rejects.toMatchObject({ name: "TimeoutError" });
 });
 
 test("un réglage manquant est un échec, pas un faux succès", async () => {

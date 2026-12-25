@@ -55,9 +55,10 @@ test("deux clics rapides n'envoient qu'un message, et le bouton le montre", asyn
   fireEvent.submit(form);
   expect(send).toHaveBeenCalledTimes(1);
   expect(submit().textContent).toBe("Envoi…");
-  expect(submit().disabled).toBe(true);
+  expect(submit().getAttribute("aria-disabled")).toBe("true");
+  expect(submit().disabled).toBe(false); // a disabled button would lose the focus
   finish();
-  await waitFor(() => expect(submit().disabled).toBe(false));
+  await waitFor(() => expect(submit().hasAttribute("aria-disabled")).toBe(false));
 });
 
 test("réussite : le visiteur est remercié et le formulaire se vide", async () => {
@@ -86,6 +87,19 @@ test("échec : message clair, texte conservé, aucun détail technique", async (
     expect(screen.getByRole("status").textContent).toBe("Votre message n'est pas parti. Réessayez dans un moment."),
   );
   expect(document.body.textContent).not.toContain("Gmail");
+  expect(field("Votre projet en quelques mots").value).toBe("Vendre mes tissus");
+});
+
+test("sans réponse à temps, on ne prétend pas savoir si le message est parti", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  send.mockRejectedValue(new DOMException("too long", "TimeoutError"));
+  await fill();
+  await userEvent.click(submit());
+  await waitFor(() =>
+    expect(screen.getByRole("status").textContent).toBe(
+      "La connexion ne répond pas. Votre message n'est peut-être pas parti : réessayez dans un moment.",
+    ),
+  );
   expect(field("Votre projet en quelques mots").value).toBe("Vendre mes tissus");
 });
 

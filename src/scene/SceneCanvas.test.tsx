@@ -91,6 +91,25 @@ test("après dix secondes d'attente, les images prennent la place, et la 3D en r
   vi.useRealTimers();
 });
 
+test("ouvert dans un onglet en arrière-plan, le site attend d'être regardé avant de compter", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  let paint: FrameRequestCallback = () => {}; // browsers paint nothing while the tab is hidden
+  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+    paint = callback;
+    return 1;
+  });
+  renderPage(<Page />);
+  await act(() => vi.advanceTimersByTimeAsync(60_000));
+  expect(on.state).not.toHaveBeenCalledWith("failed");
+  await act(async () => {
+    paint(0);
+    await vi.advanceTimersByTimeAsync(100);
+  });
+  expect(on.state).toHaveBeenLastCalledWith("ready");
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
+
 test("si la carte graphique lâche en route, les images reviennent", async () => {
   renderPage(<Page />);
   await ready();

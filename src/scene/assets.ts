@@ -48,13 +48,19 @@ async function fetchSite(id: ProjectId): Promise<SiteAssets> {
   return { id, layout, text, phone, levels };
 }
 
+const PATIENCE = 20_000;
+
+/** A connection can hang without ever failing: past this delay, it counts as a failure. */
+const tooLong = (id: ProjectId) =>
+  new Promise<never>((_, reject) => setTimeout(() => reject(new Error(`${id}: too long to load`)), PATIENCE));
+
 const sites = new Map<ProjectId, Promise<SiteAssets>>();
 
 /** Loads a project once. A failure is forgotten, so that the next call tries again. */
 export function loadSite(id: ProjectId): Promise<SiteAssets> {
   let site = sites.get(id);
   if (!site) {
-    site = fetchSite(id);
+    site = Promise.race([fetchSite(id), tooLong(id)]);
     sites.set(id, site);
     site.catch(() => sites.delete(id));
   }

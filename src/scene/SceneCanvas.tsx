@@ -48,6 +48,7 @@ export function SceneCanvas({ slots, method, projects, project, attempt, view, .
   useEffect(() => {
     let over = false;
     let handle: SceneHandle | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     const stop = () => {
       over = true;
@@ -77,9 +78,12 @@ export function SceneCanvas({ slots, method, projects, project, attempt, view, .
       }
     };
 
-    const timer = setTimeout(() => giveUp("too long to load"), PATIENCE);
     // The page is painted first: text never waits for the model.
-    const frame = requestAnimationFrame(() => setTimeout(start));
+    // In a background tab this only happens once the visitor looks: the clock starts then.
+    const frame = requestAnimationFrame(() => {
+      timer = setTimeout(() => giveUp("too long to load"), PATIENCE);
+      setTimeout(start);
+    });
     return stop;
   }, []);
 

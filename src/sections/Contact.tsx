@@ -6,7 +6,7 @@ import type { TextKey } from "../i18n/translations";
 import { KINDS, sendContact, validate, type ContactErrors, type ContactValues, type Kind } from "../lib/contact";
 import { markPointer } from "../lib/pointer";
 
-type Status = "idle" | "sending" | "sent" | "failed";
+type Status = "idle" | "sending" | "sent" | "failed" | "unsure";
 type FieldName = keyof ContactErrors;
 
 const readForm = (form: HTMLFormElement): ContactValues => {
@@ -50,7 +50,7 @@ export function Contact({ formRef }: { formRef: Ref<HTMLFormElement> }) {
       setStatus("sent");
     } catch (error) {
       console.error(error); // for Arsène; the visitor gets a plain sentence
-      setStatus("failed");
+      setStatus((error as Error).name === "TimeoutError" ? "unsure" : "failed");
     } finally {
       sending.current = false;
     }
@@ -66,6 +66,7 @@ export function Contact({ formRef }: { formRef: Ref<HTMLFormElement> }) {
     sending: "",
     sent: t("sent"),
     failed: CONTACT_EMAIL ? t("sendFailed").replace("{email}", CONTACT_EMAIL) : t("sendFailedNoEmail"),
+    unsure: t("sendUnsure"),
   }[status];
 
   const field = (name: FieldName, label: TextKey, control: "input" | "textarea", more: object) => {
@@ -133,7 +134,7 @@ export function Contact({ formRef }: { formRef: Ref<HTMLFormElement> }) {
         <div className="trap" aria-hidden="true">
           <input name="reference" tabIndex={-1} autoComplete="off" />
         </div>
-        <Button type="submit" tone="accent" disabled={status === "sending"}>
+        <Button type="submit" tone="accent" busy={status === "sending"}>
           {t(status === "sending" ? "sending" : "send")}
         </Button>
         <p className="note">{t("privacy")}</p>
