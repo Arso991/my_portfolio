@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import reference from "./__fixtures__/poses.json";
-import { assembling, exploded, mixPose, onPhone, opening, type Pose } from "./poses";
+import reference from "./fixtures/poses.json";
+import { assembling, exploded, mixPose, onPhone, opening, type Pose } from "../../src/scene/poses";
 
 // Same site as the reference: three sheets, four texts.
 const COUNTS = { d: 3, c: 4, rise: [0, 26, 66] };

@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { expect, test } from "vitest";
-import { renderPage } from "../test/render";
-import { ModelSlot } from "./ModelSlot";
+import { renderPage } from "../support/render";
+import { ModelSlot } from "../../src/components/ModelSlot";
 
 test("pendant le chargement, l'emplacement est réservé et vide", () => {
   const { container } = renderPage(<ModelSlot label="Un site" project="tuk" state="loading" />);

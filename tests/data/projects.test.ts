@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "vitest";
-import { FIRST_PROJECT, PROJECTS, projectFile } from "./projects";
+import { FIRST_PROJECT, PROJECTS, projectFile } from "../../src/data/projects";
 
 test.each(PROJECTS)("$id a toutes ses images", ({ id, levels }) => {
   const files = [

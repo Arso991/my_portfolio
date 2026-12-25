@@ -1,12 +1,12 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
-import { renderPage } from "../test/render";
-import { Contact } from "./Contact";
+import { renderPage } from "../support/render";
+import { Contact } from "../../src/sections/Contact";
 
-vi.mock("../data/site", () => ({ CONTACT_EMAIL: "arsene@exemple.com", SITE_URL: null }));
-vi.mock("../lib/contact", async (original) => ({
-  ...(await original<typeof import("../lib/contact")>()),
+vi.mock("../../src/data/site", () => ({ CONTACT_EMAIL: "arsene@exemple.com", SITE_URL: null }));
+vi.mock("../../src/lib/contact", async (original) => ({
+  ...(await original<typeof import("../../src/lib/contact")>()),
   sendContact: vi.fn().mockRejectedValue(new Error("panne")),
 }));
 

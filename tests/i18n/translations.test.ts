@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { translations } from "./translations";
+import { translations } from "../../src/i18n/translations";
 
 test("les deux langues ont les mêmes textes, sans oubli", () => {
   expect(Object.keys(translations.en).sort()).toEqual(Object.keys(translations.fr).sort());

@@ -1,17 +1,17 @@
 import { act, waitFor } from "@testing-library/react";
 import { useRef } from "react";
 import { beforeEach, expect, test, vi } from "vitest";
-import type { ProjectId, View } from "../data/projects";
-import { useLanguage } from "../hooks/useLanguage";
-import { useTheme } from "../hooks/useTheme";
-import { setOnScreen } from "../test/intersection";
-import { renderPage } from "../test/render";
-import { loadSite } from "./assets";
-import { createScene, type SceneHandle, type SceneOptions } from "./engine";
-import { SceneCanvas } from "./SceneCanvas";
+import type { ProjectId, View } from "../../src/data/projects";
+import { useLanguage } from "../../src/hooks/useLanguage";
+import { useTheme } from "../../src/hooks/useTheme";
+import { setOnScreen } from "../support/intersection";
+import { renderPage } from "../support/render";
+import { loadSite } from "../../src/scene/assets";
+import { createScene, type SceneHandle, type SceneOptions } from "../../src/scene/engine";
+import { SceneCanvas } from "../../src/scene/SceneCanvas";
 
-vi.mock("./engine", () => ({ createScene: vi.fn() }));
-vi.mock("./assets", () => ({ loadSite: vi.fn(async () => ({})) }));
+vi.mock("../../src/scene/engine", () => ({ createScene: vi.fn() }));
+vi.mock("../../src/scene/assets", () => ({ loadSite: vi.fn(async () => ({})) }));
 
 const create = vi.mocked(createScene);
 const on = { state: vi.fn(), error: vi.fn(), leave: vi.fn() };

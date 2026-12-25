@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { expect, test } from "vitest";
-import { renderPage } from "../test/render";
-import { Hero } from "./Hero";
+import { renderPage } from "../support/render";
+import { Hero } from "../../src/sections/Hero";
 
 test("l'accueil annonce le métier et propose deux chemins", () => {
   renderPage(<Hero slotRef={null} ctaRef={null} state="loading" />);

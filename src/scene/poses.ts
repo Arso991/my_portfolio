@@ -1,5 +1,5 @@
 // The states of the model: every number it needs, so that any two can be blended.
-// Approved on the prototype. Do not change a value without comparing with __fixtures__/poses.json.
+// Approved on the prototype. Do not change a value without comparing with tests/scene/fixtures/poses.json.
 import { clamp, lerp, ramp, settle } from "./math";
 
 /** What the site on show is made of: d sheets (page and blocks), c texts, and how far each sheet floats when apart. */

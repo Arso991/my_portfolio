@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { createTicker } from "./ticker";
+import { createTicker } from "../../src/scene/ticker";
 
 beforeEach(() => vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] }));
 afterEach(() => vi.useRealTimers());

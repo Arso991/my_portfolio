@@ -1,9 +1,9 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
-import { renderPage } from "../test/render";
-import { Footer } from "./Footer";
-import { Header } from "./Header";
+import { renderPage } from "../support/render";
+import { Footer } from "../../src/layouts/Footer";
+import { Header } from "../../src/layouts/Header";
 
 const root = document.documentElement;
 

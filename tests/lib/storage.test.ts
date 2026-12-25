@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { readStored, writeStored } from "./storage";
+import { readStored, writeStored } from "../../src/lib/storage";
 
 test("relit ce qui a été écrit", () => {
   writeStored("theme", "dark");

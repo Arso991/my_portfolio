@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { methodProgress, stepAt, stepScroll } from "./progress";
+import { methodProgress, stepAt, stepScroll } from "../../src/lib/progress";
 
 test("la progression va de 0 à 4 et ne dépasse jamais", () => {
   expect(methodProgress(0, 900, 3600, 900)).toBe(0);

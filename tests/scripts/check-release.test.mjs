@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { findProblems } from "./check-release.mjs";
+import { findProblems } from "../../scripts/check-release.mjs";
 
 const ready = {
   email: "arsene@mail.test",

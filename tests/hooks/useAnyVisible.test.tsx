@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { useRef } from "react";
 import { expect, test } from "vitest";
-import { setOnScreen } from "../test/intersection";
-import { useAnyVisible } from "./useAnyVisible";
+import { setOnScreen } from "../support/intersection";
+import { useAnyVisible } from "../../src/hooks/useAnyVisible";
 
 function Probe() {
   const a = useRef<HTMLElement>(null);

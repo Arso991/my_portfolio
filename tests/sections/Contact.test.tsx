@@ -1,14 +1,14 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
-import { sendContact } from "../lib/contact";
-import { renderPage } from "../test/render";
-import { Contact } from "./Contact";
+import { sendContact } from "../../src/lib/contact";
+import { renderPage } from "../support/render";
+import { Contact } from "../../src/sections/Contact";
 
 const site = vi.hoisted(() => ({ CONTACT_EMAIL: null as string | null, SITE_URL: null }));
-vi.mock("../data/site", () => site);
-vi.mock("../lib/contact", async (original) => ({
-  ...(await original<typeof import("../lib/contact")>()),
+vi.mock("../../src/data/site", () => site);
+vi.mock("../../src/lib/contact", async (original) => ({
+  ...(await original<typeof import("../../src/lib/contact")>()),
   sendContact: vi.fn(),
 }));
 const send = vi.mocked(sendContact);

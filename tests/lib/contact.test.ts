@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import { buildMessage, sendContact, validate } from "./contact";
+import { buildMessage, sendContact, validate } from "../../src/lib/contact";
 
 const send = vi.fn<typeof fetch>();
 

@@ -1,11 +1,11 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
-import { useLanguage } from "../hooks/useLanguage";
-import { useTheme } from "../hooks/useTheme";
-import { setSystemDark } from "../test/media";
-import { LanguageProvider } from "./LanguageProvider";
-import { ThemeProvider } from "./ThemeProvider";
+import { useLanguage } from "../../src/hooks/useLanguage";
+import { useTheme } from "../../src/hooks/useTheme";
+import { setSystemDark } from "../support/media";
+import { LanguageProvider } from "../../src/providers/LanguageProvider";
+import { ThemeProvider } from "../../src/providers/ThemeProvider";
 
 const root = document.documentElement;
 

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { LanguageProvider } from "../providers/LanguageProvider";
-import { ThemeProvider } from "../providers/ThemeProvider";
+import { LanguageProvider } from "../../src/providers/LanguageProvider";
+import { ThemeProvider } from "../../src/providers/ThemeProvider";
 
 export const renderPage = (ui: ReactElement) =>
   render(ui, {

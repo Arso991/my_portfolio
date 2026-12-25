@@ -2,10 +2,10 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { expect, test } from "vitest";
-import type { SceneState } from "../components/ModelSlot";
-import type { ProjectId, View } from "../data/projects";
-import { renderPage } from "../test/render";
-import { Projects } from "./Projects";
+import type { SceneState } from "../../src/components/ModelSlot";
+import type { ProjectId, View } from "../../src/data/projects";
+import { renderPage } from "../support/render";
+import { Projects } from "../../src/sections/Projects";
 
 function Section({ state = "ready", error }: { state?: SceneState; error?: string }) {
   const [project, setProject] = useState<ProjectId>("tuk");

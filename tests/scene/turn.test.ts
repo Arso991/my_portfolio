@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { Turn } from "./turn";
+import { Turn } from "../../src/scene/turn";
 
 const TAU = Math.PI * 2;
 const mouse = { width: 400, touch: false, reversed: false };

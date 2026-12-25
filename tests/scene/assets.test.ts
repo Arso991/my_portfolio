@@ -32,7 +32,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-const load = async () => (await import("./assets")).loadSite;
+const load = async () => (await import("../../src/scene/assets")).loadSite;
 
 test("un projet arrive avec tous ses morceaux", async () => {
   const site = await (await load())("whats");

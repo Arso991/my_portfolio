@@ -1,8 +1,8 @@
 import { fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
-import { renderPage } from "../test/render";
-import { Method } from "./Method";
+import { renderPage } from "../support/render";
+import { Method } from "../../src/sections/Method";
 
 const TOP = 900;
 const HEIGHT = 3600;

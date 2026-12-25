@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
-import { Button } from "./Button";
+import { Button } from "../../src/components/Button";
 
 test("un lien avec href, un bouton sinon", () => {
   render(

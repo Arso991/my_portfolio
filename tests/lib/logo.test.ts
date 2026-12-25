@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { iconSvg, logoSvg } from "./logo";
+import { iconSvg, logoSvg } from "../../src/lib/logo";
 
 const COLORS = { fill: "#0a7f7d", dark: "#0b5452", light: "#aad3d3", edge: "#0d0d12", cursor: "#ffb22e" };
 const letters = (svg: string) => svg.match(/class="lt"/g)?.length;
