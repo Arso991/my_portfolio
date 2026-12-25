@@ -54,7 +54,12 @@ function Page({ project = "tuk", attempt = 0, view = "desktop" }: { project?: Pr
   );
 }
 
-const ready = () => waitFor(() => expect(on.state).toHaveBeenLastCalledWith("ready"));
+/** Ready, and in use: "ready" is said an instant before the page passes its project to the scene. */
+const ready = () =>
+  waitFor(() => {
+    expect(on.state).toHaveBeenLastCalledWith("ready");
+    expect(scene.showProject).toHaveBeenCalled();
+  });
 
 test("la 3D démarre après la page et le dit", async () => {
   const { container } = renderPage(<Page />);
