@@ -1,0 +1,61 @@
+/* The canvas lies behind the page and lets every click through. */
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The names of the layers follow the model. */
+.labels span {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding-left: 62px;
+  opacity: 0;
+  will-change: transform;
+}
+.labels span::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+.labels span::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+@media (max-width: 860px) {
+  .labels span {
+    font-size: 13px;
+    padding-left: 38px;
+    white-space: normal;
+    width: 122px;
+  }
+  .labels span::before {
+    width: 16px;
+  }
+  .labels span::after {
+    left: 23px;
+    width: 10px;
+    height: 10px;
+  }
+}

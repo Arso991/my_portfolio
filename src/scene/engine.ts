@@ -354,33 +354,38 @@ export async function createScene(options: SceneOptions): Promise<SceneHandle> {
   show(FIRST_PROJECT);
   resize();
 
-  return {
-    async showProject(id) {
-      if (id === wanted && !missing) return;
-      wanted = id;
-      turn.goHome(); // a new project always arrives facing you
-      if (!calm) {
-        const now = performance.now();
-        // A change already under way goes on from where it is.
-        if (!swap) swap = { start: now, q: 0, next: null, landing: false };
-        else if (swap.landing) swap = { start: now - FLY_OFF * unramp(swap.q), q: swap.q, next: null, landing: false };
-        else swap.next = null;
-      }
-      wake();
+  let arriving = Promise.resolve();
+  async function bring(id: ProjectId) {
+    wanted = id;
+    turn.goHome(); // a new project always arrives facing you
+    if (!calm) {
+      const now = performance.now();
+      // A change already under way goes on from where it is.
+      if (!swap) swap = { start: now, q: 0, next: null, landing: false };
+      else if (swap.landing) swap = { start: now - FLY_OFF * unramp(swap.q), q: swap.q, next: null, landing: false };
+      else swap.next = null;
+    }
+    wake();
 
-      try {
-        const site = await loadSite(id);
-        if (wanted !== id || signal.aborted) return;
-        model.addSite(site);
-      } catch (error) {
-        if (wanted !== id || signal.aborted) return;
-        missing = true; // the sheets stay away and the device fades out too
-        wake();
-        throw error;
-      }
-      if (swap) swap.next = id;
-      else show(id);
+    try {
+      const site = await loadSite(id);
+      if (wanted !== id || signal.aborted) return;
+      model.addSite(site);
+    } catch (error) {
+      if (wanted !== id || signal.aborted) return;
+      missing = true; // the sheets stay away and the device fades out too
       wake();
+      throw error;
+    }
+    if (swap) swap.next = id;
+    else show(id);
+    wake();
+  }
+
+  return {
+    showProject(id) {
+      if (id !== wanted || missing) arriving = bring(id);
+      return arriving;
     },
 
     setView(next) {

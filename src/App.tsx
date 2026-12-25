@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import type { SceneState } from "./components/ModelSlot";
 import { FIRST_PROJECT, type ProjectId, type View } from "./data/projects";
 import { useAnyVisible } from "./hooks/useAnyVisible";
+import { useLanguage } from "./hooks/useLanguage";
 import { Footer } from "./layouts/Footer";
 import { Header } from "./layouts/Header";
 import { LanguageProvider } from "./providers/LanguageProvider";
@@ -9,6 +10,7 @@ import { ThemeProvider } from "./providers/ThemeProvider";
 import { Contact } from "./sections/Contact";
 import { Hero } from "./sections/Hero";
 import { Method } from "./sections/Method";
+import { SceneCanvas } from "./scene/SceneCanvas";
 import { Projects } from "./sections/Projects";
 
 function Page() {
@@ -22,13 +24,33 @@ function Page() {
   const methodSlot = useRef<HTMLDivElement>(null);
   const projects = useRef<HTMLElement>(null);
   const projectsSlot = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
   const [project, setProject] = useState<ProjectId>(FIRST_PROJECT);
+  const [attempt, setAttempt] = useState(0);
+  const [missing, setMissing] = useState<ProjectId | null>(null);
   const [view, setView] = useState<View>("desktop");
-  const [sceneState] = useState<SceneState>("failed");
+  const [sceneState, setSceneState] = useState<SceneState>("loading");
+
+  const openProject = (id: ProjectId) => {
+    setProject(id);
+    setAttempt((n) => n + 1);
+    setMissing(null);
+  };
 
   return (
     <>
       <Header hideCta={callVisible} />
+      <SceneCanvas
+        slots={{ hero: heroSlot, method: methodSlot, projects: projectsSlot }}
+        method={method}
+        projects={projects}
+        project={project}
+        attempt={attempt}
+        view={view}
+        onState={setSceneState}
+        onProjectError={setMissing}
+        onLeaveProjects={() => openProject(FIRST_PROJECT)}
+      />
       <main>
         <Hero slotRef={heroSlot} ctaRef={heroCta} state={sceneState} />
         <Method sectionRef={method} slotRef={methodSlot} state={sceneState} />
@@ -37,10 +59,10 @@ function Page() {
           slotRef={projectsSlot}
           state={sceneState}
           project={project}
-          onProject={setProject}
+          onProject={openProject}
           view={view}
           onView={setView}
-          error=""
+          error={missing === project ? t("previewFailed") : ""}
         />
         <Contact formRef={form} />
       </main>
