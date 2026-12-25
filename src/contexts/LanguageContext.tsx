@@ -1,13 +1,10 @@
 import { createContext } from "react";
-import type { Language } from "../i18n/translations";
-import { translations } from "../i18n/translations";
+import type { Language, TextKey } from "../i18n/translations";
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (key: keyof (typeof translations)["en"]) => string;
+  t: (key: TextKey) => string;
 }
 
-export const LanguageContext = createContext<LanguageContextType | undefined>(
-  undefined,
-);
+export const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

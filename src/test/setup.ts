@@ -1,9 +1,12 @@
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, beforeEach } from "vitest";
+import { setSystemDark } from "./media";
+
+beforeEach(() => setSystemDark(false));
 
 afterEach(() => {
   cleanup();
-  localStorage.clear();
   document.documentElement.removeAttribute("class");
   document.documentElement.removeAttribute("data-theme");
+  localStorage.clear();
 });

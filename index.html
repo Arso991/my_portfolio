@@ -1,10 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio-2026</title>
+    <title>Arsène, développeur de sites et d'applications</title>
+    <meta
+      name="description"
+      content="Je conçois et construis votre site ou votre application, et je vous explique chaque étape simplement."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <script>
+      // Before the first paint: no white flash for visitors in dark mode.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark =
+          saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.add(dark ? "dark" : "light");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,237 @@
+@property --sky {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dce5f1;
+}
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e5e8ea;
+}
+@property --floor {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f1ede3;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0d0d12;
+}
+/* The ground stays calm from top to bottom. Colour lives in the objects: one main, one lively, two small ones. */
+:root {
+  color-scheme: light;
+  /* Unbounded for titles, Onest for reading */
+  --head: Unbounded, sans-serif;
+  --font: "Onest Variable", "Helvetica Neue", Arial, sans-serif;
+  --main: #0a7f7d;
+  --pop: #ffb22e;
+  --x1: #ff7657;
+  --x2: #7fdcc8;
+  --sky: #dce5f1;
+  --bg: #e5e8ea;
+  --floor: #f1ede3;
+  --ink: #0d0d12;
+  --night: #0d0d12;
+  --shell: #ddd5c8;
+  --card: #fbf8f1;
+  --field: #fff;
+  --bad: #b3261e;
+  --mark: color-mix(in srgb, var(--main) 88%, var(--night));
+  --btn: var(--night);
+  --btnt: #fff;
+  --fill: var(--main);
+  --onfill: #fff;
+  --thumb: #fff;
+  --acc: var(--main);
+  --acc-d: color-mix(in srgb, var(--acc) 62%, var(--night));
+  --acc-l: color-mix(in srgb, var(--acc) 34%, #fff);
+  --soft: color-mix(in srgb, var(--ink) 84%, var(--bg));
+  --dim: color-mix(in srgb, var(--ink) 70%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 18%, var(--bg));
+  --wash: color-mix(in srgb, var(--ink) 8%, var(--bg));
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --pad: clamp(20px, 5vw, 80px);
+  transition:
+    --sky 0.6s,
+    --bg 0.6s,
+    --floor 0.6s,
+    --ink 0.4s;
+}
+.dark {
+  color-scheme: dark;
+  --sky: #12122a;
+  --bg: #1c1a33;
+  --floor: #2a2438;
+  --ink: #f1ece3;
+  --card: #262241;
+  --field: #17152c;
+  --bad: #ffb4a8;
+  --mark: color-mix(in srgb, var(--main) 46%, #fff);
+  --btn: #f1ece3;
+  --btnt: var(--night);
+  --thumb: #413a68;
+  --acc: color-mix(in srgb, var(--main) 76%, #fff);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  background: var(--bg);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 17px/1.55 var(--font);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3,
+.acc button {
+  font-family: var(--head);
+  font-weight: 600;
+}
+h1,
+h2 {
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 {
+  font-size: calc(clamp(38px, 4.9vw, 76px) * 0.86);
+}
+h2 {
+  font-size: calc(clamp(33px, 3.6vw, 56px) * 0.86);
+}
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100lvh;
+  background: linear-gradient(var(--sky) 72px, var(--bg) 54%, var(--floor));
+}
+main,
+footer {
+  position: relative;
+}
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+}
+
+/* links: the line leaves to the right and comes back from the left */
+nav a,
+.link {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 10px 0;
+  background: linear-gradient(currentColor, currentColor) 100% calc(100% - 7px) / 0 1.5px no-repeat;
+  transition:
+    background-size 0.4s var(--ease),
+    color 0.25s;
+}
+nav a:hover {
+  background-position: 0 calc(100% - 7px);
+  background-size: 100% 1.5px;
+}
+.link {
+  background-size: 100% 1.5px;
+  background-position: 0 calc(100% - 7px);
+}
+.link:hover {
+  color: var(--mark);
+  animation: redraw 0.6s var(--ease);
+}
+@keyframes redraw {
+  0% {
+    background-size: 100% 1.5px;
+    background-position: 100% calc(100% - 7px);
+  }
+  45% {
+    background-size: 0 1.5px;
+    background-position: 100% calc(100% - 7px);
+  }
+  46% {
+    background-size: 0 1.5px;
+    background-position: 0 calc(100% - 7px);
+  }
+  100% {
+    background-size: 100% 1.5px;
+    background-position: 0 calc(100% - 7px);
+  }
+}
+
+/* buttons: a second colour spreads from the point where the pointer comes in, and leaves where it goes out */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--btn);
+  color: var(--btnt);
+  font: 500 16px/1.1 var(--font);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease);
+}
+.btn::after {
+  content: attr(data-t);
+  content: attr(data-t) / "";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--fill);
+  color: var(--onfill);
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.6s cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+.btn:active {
+  transform: scale(0.965);
+}
+@media (hover: hover) {
+  .btn:hover::after {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,151 +1,194 @@
 export type Language = "fr" | "en";
 
-export const translations = {
-  fr: {
-    // Navbar
-    about: "À propos",
-    projects: "Projets",
-    experience: "Expérience",
-    testimonial: "Témoignages",
-    contactMe: "Me contacter",
+const fr = {
+  documentTitle: "Arsène, développeur de sites et d'applications",
 
-    // Hero
-    softwareEngineer: "Ingénieur Logiciel • Spécialiste React",
-    crafting: "Créer des",
-    digital: "expériences",
-    experiences: "numériques avec",
-    precision: "précision",
-    intro:
-      "Bonjour, je m'appelle Pedro Machado — un ingénieur logiciel spécialisé en React, Next.js et TypeScript. Je construis des applications web scalables et performantes que les utilisateurs adorent.",
+  // Header
+  homeLabel: "Arsène, retour en haut",
+  mainNav: "Navigation principale",
+  navMethod: "Méthode",
+  navProjects: "Projets",
+  contactCta: "Parler de votre projet",
+  darkTheme: "Version sombre",
+  languageLabel: "Choix de la langue",
 
-    // About
-    aboutMe: "À Propos",
-    buildingFuture: "Construire l'avenir,",
-    oneComponent: "un composant à la fois.",
-    aboutDescription1:
-      "Je suis un ingénieur logiciel passionné avec plus de 5 ans d'expérience dans la création de produits numériques qui font la différence. Mon parcours a commencé par la curiosité de comprendre le fonctionnement du web, et cela s'est transformé en une expertise profonde des technologies frontend modernes.",
-    aboutDescription2:
-      "Je me spécialise en React, Next.js et TypeScript, construisant tout, des pages d'accueil élégantes aux applications d'entreprise complexes. Mon approche combine l'excellence technique avec un œil attentif au design et à l'expérience utilisateur.",
-    aboutDescription3:
-      "Quand je ne code pas, vous me trouverez en train d'explorer de nouvelles technologies, de contribuer à des projets open-source, ou de partager mes connaissances avec la communauté des développeurs.",
-    mission:
-      "Ma mission est de créer des expériences numériques qui ne sont pas seulement fonctionnelles, mais vraiment délightful — des produits que les utilisateurs adorent utiliser et que les développeurs adorent maintenir.",
-    cleanCode: "Code Propre",
-    cleanCodeDesc:
-      "Écrire du code maintenable et scalable qui résiste à l'épreuve du temps.",
-    performance: "Performance",
-    performanceDesc:
-      "Optimiser pour la vitesse et offrir des expériences utilisateur ultra-rapides.",
-    collaboration: "Collaboration",
-    collaborationDesc:
-      "Travailler étroitement avec les équipes pour donner vie aux idées.",
-    innovation: "Innovation",
-    innovationDesc:
-      "Rester à la pointe avec les dernières technologies et meilleures pratiques.",
+  // Home
+  heroTitle: "Je conçois et construis votre site ou votre application.",
+  heroText:
+    "Vous avez l'idée. Je m'occupe du plan, du design, de la construction et de la mise en ligne, et je vous explique chaque étape simplement.",
+  heroProjects: "Voir mes projets",
+  heroModel: "Un site web démonté en quatre couches\u00a0: fondations, plan, design, textes et fonctions",
+  layerTexts: "Textes et fonctions",
+  layerDesign: "Design",
+  layerPlan: "Plan",
+  layerBase: "Fondations",
 
-    // Projects
-    featuredWork: "Travail en vedette",
-    showcasing: "Montrer mon meilleur",
-    work: "travail",
-    projectsDescription:
-      "Une sélection de mes travaux récents, des applications web complexes aux outils innovants qui résolvent des problèmes réels.",
-    viewProject: "Voir le projet",
-    github: "GitHub",
+  // Method
+  methodTitle: "Votre projet en quatre étapes",
+  methodModel: "Le site s'assemble couche par couche au fil des étapes",
+  step1Title: "On définit votre besoin",
+  step1Text:
+    "On parle de votre activité et de vos clients. Vous recevez un plan clair de ce que le site doit contenir, avant que je commence.",
+  step2Title: "Je dessine les écrans",
+  step2Text:
+    "Vous voyez à quoi ressemblera le résultat. Vous donnez votre avis pendant que tout est encore facile à changer.",
+  step3Title: "Je construis",
+  step3Text:
+    "J'assemble vos textes, vos photos et les fonctions utiles, comme la réservation ou le paiement. Vous suivez l'avancée.",
+  step4Title: "Je mets en ligne",
+  step4Text:
+    "Nom de domaine, hébergement, sécurité\u00a0: je m'occupe de la partie technique. Votre site fonctionne sur ordinateur et sur téléphone.",
 
-    // Experience
-    experiencetitle: "Expérience qui",
-    speaksVolumes: "parle d'elle-même",
-    experienceDescription:
-      "Une chronologie de ma croissance professionnelle, du développeur curieux au senior engineer dirigeant des équipes et construisant des produits à grande échelle.",
+  // Projects
+  projectsTitle: "Mes projets",
+  projectsModel: "Le projet choisi, sur ordinateur et sur téléphone",
+  tukText:
+    "Réserver un tricycle à Cotonou. Le client indique son trajet, la date et ses coordonnées, puis reçoit une confirmation par WhatsApp ou par téléphone.",
+  tukRole: "J'ai construit le site, les espaces de connexion et tout ce qui les fait fonctionner.",
+  calenText:
+    "Publier sur ses réseaux sociaux sans y penser. L'utilisateur décrit ce qu'il veut dire, l'IA rédige le message en français et il part à l'heure prévue.",
+  calenRole: "J'ai conçu et construit l'outil, aujourd'hui en bêta gratuite.",
+  akaText:
+    "Une bibliothèque en ligne où l'on lit des livres, où l'on en commande et où l'on propose ses propres textes.",
+  akaRole: "J'ai développé l'essentiel de l'application des lecteurs.",
+  whatsText:
+    "La publicité sur les statuts WhatsApp. Des annonceurs diffusent leurs publicités et des particuliers sont payés pour les publier.",
+  whatsRole: "J'ai notamment développé les retraits d'argent, les statistiques et les e-mails.",
+  esperText:
+    "Une plateforme privée qui propose aux entreprises des projets associatifs en accord avec leur secteur et leurs valeurs.",
+  esperRole:
+    "J'ai travaillé sur la partie visible\u00a0: construire les écrans à partir des maquettes et les relier aux données de la plateforme.",
+  projectLink: "Voir {name} en ligne",
+  alsoBefore: "J'ai aussi travaillé sur l'administration de",
+  alsoAfter: ", une plateforme de recrutement.",
+  viewsLabel: "Changer la vue",
+  viewDesktop: "Ordinateur",
+  viewPhone: "Téléphone",
+  viewExploded: "Vue éclatée",
+  previewFailed: "L'aperçu n'a pas pu être chargé.",
 
-    // Testimonials
-    whatPeople: "Ce que les gens",
-    sayAbout: "disent de moi",
+  // Contact
+  contactTitle: "Parlez-moi de votre projet.",
+  contactText: "Quelques phrases suffisent. Pas besoin de vocabulaire technique ni de cahier des charges.",
+  nextTitle: "Ce qui se passe ensuite",
+  next1: "Je lis votre message et je vous réponds par e-mail.",
+  next2: "On échange pour bien comprendre votre besoin.",
+  next3: "Vous recevez une proposition écrite, avec un prix.",
+  directTitle: "Vous préférez écrire directement\u00a0?",
 
-    // Contact
-    getInTouch: "Entrer en contact",
-    letsBuild: "Construisons ensemble",
-    somethingGreat: "quelque chose de formidable.",
-    contactDescription:
-      "Vous avez un projet en tête ? J'aimerais en entendre parler. Envoyez-moi un message et discutons de la façon dont nous pouvons travailler ensemble.",
-    email: "E-mail",
-    emailPlaceholder: "votre@email.com",
-    message: "Message",
-    messagePlaceholder: "Votre message...",
-    send: "Envoyer",
-    sendingMessage: "Envoi du message...",
-  },
-  en: {
-    // Navbar
-    about: "About",
-    projects: "Projects",
-    experience: "Experience",
-    testimonial: "Testimonial",
-    contactMe: "Contact Me",
+  // Form
+  kindLabel: "Vous voulez",
+  kindSite: "Un site",
+  kindShop: "Une boutique",
+  kindApp: "Une application",
+  kindIdea: "Je ne sais pas encore",
+  nameLabel: "Votre nom",
+  nameError: "Indiquez votre nom.",
+  emailLabel: "Votre e-mail",
+  emailError: "Indiquez une adresse e-mail valide, par exemple nom@exemple.com.",
+  messageLabel: "Votre projet en quelques mots",
+  messageError: "Dites-moi en une phrase ce que vous voulez.",
+  send: "Envoyer mon message",
+  sending: "Envoi…",
+  sent: "Merci, votre message est bien parti. Je vous réponds par e-mail.",
+  sendFailed: "Votre message n'est pas parti. Réessayez, ou écrivez-moi directement à {email}.",
+  sendFailedNoEmail: "Votre message n'est pas parti. Réessayez dans un moment.",
+  privacy: "Votre nom et votre e-mail servent uniquement à vous répondre.",
 
-    // Hero
-    softwareEngineer: "Software Engineer • React Specialist",
-    crafting: "Crafting",
-    digital: "digital",
-    experiences: "experiences with",
-    precision: "precision",
-    intro:
-      "Hi, I'm Pedro Machado — a software engineer specializing in React, Next.js, and TypeScript. I build scalable, performant web applications that users love.",
-
-    // About
-    aboutMe: "About Me",
-    buildingFuture: "Building the future,",
-    oneComponent: "one component at a time.",
-    aboutDescription1:
-      "I'm a passionate software engineer with over 5 years of experience crafting digital products that make a difference. My journey started with a curiosity for how things work on the web, and it has evolved into a deep expertise in modern frontend technologies.",
-    aboutDescription2:
-      "I specialize in React, Next.js, and TypeScript, building everything from sleek landing pages to complex enterprise applications. My approach combines technical excellence with a keen eye for design and user experience.",
-    aboutDescription3:
-      "When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or sharing knowledge with the developer community.",
-    mission:
-      "My mission is to create digital experiences that are not just functional, but truly delightful — products that users love to use and developers love to maintain.",
-    cleanCode: "Clean Code",
-    cleanCodeDesc:
-      "Writing maintainable, scalable code that stands the test of time.",
-    performance: "Performance",
-    performanceDesc:
-      "Optimizing for speed and delivering lightning-fast user experiences.",
-    collaboration: "Collaboration",
-    collaborationDesc: "Working closely with teams to bring ideas to life.",
-    innovation: "Innovation",
-    innovationDesc:
-      "Staying ahead with the latest technologies and best practices.",
-
-    // Projects
-    featuredWork: "Featured work",
-    showcasing: "Showcasing my best",
-    work: "work",
-    projectsDescription:
-      "A selection of my recent work, from complex web applications to innovative tools that solve real-world problems.",
-    viewProject: "View Project",
-    github: "GitHub",
-
-    // Experience
-    experiencetitle: "My journey through",
-    speaksVolumes: "different roles",
-    experienceDescription:
-      "A timeline of my professional growth, from curious beginner to senior engineer leading teams and building products at scale.",
-
-    // Testimonials
-    whatPeople: "What others",
-    sayAbout: "say about me",
-
-    // Contact
-    getInTouch: "Get In Touch",
-    letsBuild: "Let's build",
-    somethingGreat: "something great.",
-    contactDescription:
-      "Have a project in mind? I'd love to hear about it. Send me a message and let's discuss how we can work together.",
-    email: "Email",
-    emailPlaceholder: "your@email.com",
-    message: "Message",
-    messagePlaceholder: "Your message...",
-    send: "Send",
-    sendingMessage: "Sending message...",
-  },
+  // Footer
+  footer: "Arsène, développeur",
 };
+
+export type TextKey = keyof typeof fr;
+
+const en: Record<TextKey, string> = {
+  documentTitle: "Arsène, website and app developer",
+
+  homeLabel: "Arsène, back to top",
+  mainNav: "Main navigation",
+  navMethod: "How it works",
+  navProjects: "Projects",
+  contactCta: "Tell me about your project",
+  darkTheme: "Dark version",
+  languageLabel: "Choose a language",
+
+  heroTitle: "I design and build your website or your app.",
+  heroText:
+    "You have the idea. I take care of the plan, the design, the building and the launch, and I explain every step in plain words.",
+  heroProjects: "See my projects",
+  heroModel: "A website taken apart into four layers: foundations, plan, design, text and features",
+  layerTexts: "Text and features",
+  layerDesign: "Design",
+  layerPlan: "Plan",
+  layerBase: "Foundations",
+
+  methodTitle: "Your project in four steps",
+  methodModel: "The website comes together layer by layer as the steps go by",
+  step1Title: "We define what you need",
+  step1Text:
+    "We talk about your business and your customers. You receive a clear plan of what the website should contain, before I start.",
+  step2Title: "I draw the screens",
+  step2Text: "You see what the result will look like. You give your opinion while everything is still easy to change.",
+  step3Title: "I build it",
+  step3Text:
+    "I put together your text, your photos and the features you need, such as booking or payment. You follow the progress.",
+  step4Title: "I put it online",
+  step4Text:
+    "Domain name, hosting, security: I take care of the technical side. Your website works on computers and on phones.",
+
+  projectsTitle: "My projects",
+  projectsModel: "The chosen project, on a computer and on a phone",
+  tukText:
+    "Booking a tricycle ride in Cotonou. Customers enter their trip, the date and their contact details, then get a confirmation by WhatsApp or by phone.",
+  tukRole: "I built the website, the login areas and everything that makes them work.",
+  calenText:
+    "Posting on social media without having to think about it. Users describe what they want to say, the AI writes the message in French and it goes out at the planned time.",
+  calenRole: "I designed and built the tool, now in free beta.",
+  akaText: "An online library where people read books, order them and submit their own writing.",
+  akaRole: "I built most of the readers' app.",
+  whatsText:
+    "Advertising on WhatsApp statuses. Advertisers run their ads and ordinary people get paid to post them.",
+  whatsRole: "Among other things, I built the money withdrawals, the statistics and the emails.",
+  esperText:
+    "A private platform that offers companies charity projects matching their industry and their values.",
+  esperRole:
+    "I worked on the part people see: building the screens from the designs and connecting them to the platform's data.",
+  projectLink: "Visit {name}",
+  alsoBefore: "I also worked on the admin area of",
+  alsoAfter: ", a recruitment platform.",
+  viewsLabel: "Change the view",
+  viewDesktop: "Computer",
+  viewPhone: "Phone",
+  viewExploded: "Exploded view",
+  previewFailed: "The preview could not be loaded.",
+
+  contactTitle: "Tell me about your project.",
+  contactText: "A few sentences are enough. No need for technical words or a formal brief.",
+  nextTitle: "What happens next",
+  next1: "I read your message and reply by email.",
+  next2: "We talk so that I understand what you need.",
+  next3: "You receive a written proposal, with a price.",
+  directTitle: "Would you rather write to me directly?",
+
+  kindLabel: "You want",
+  kindSite: "A website",
+  kindShop: "An online shop",
+  kindApp: "An app",
+  kindIdea: "I don't know yet",
+  nameLabel: "Your name",
+  nameError: "Enter your name.",
+  emailLabel: "Your email",
+  emailError: "Enter a valid email address, for example name@example.com.",
+  messageLabel: "Your project in a few words",
+  messageError: "Tell me in one sentence what you want.",
+  send: "Send my message",
+  sending: "Sending…",
+  sent: "Thank you, your message has been sent. I will reply by email.",
+  sendFailed: "Your message was not sent. Try again, or write to me directly at {email}.",
+  sendFailedNoEmail: "Your message was not sent. Please try again in a moment.",
+  privacy: "Your name and email are only used to reply to you.",
+
+  footer: "Arsène, developer",
+};
+
+export const translations: Record<Language, Record<TextKey, string>> = { fr, en };

@@ -1,62 +1,39 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { ThemeContext } from "../contexts/ThemeContext";
+import { readStored, writeStored } from "../lib/storage";
 
 type Theme = "light" | "dark" | "system";
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    const saved = localStorage.getItem("theme") as Theme | null;
-    return saved || "system";
-  });
+const DARK_QUERY = "(prefers-color-scheme: dark)";
 
-  const [isDark, setIsDark] = useState(false);
+const followSystem = (onChange: () => void) => {
+  const query = window.matchMedia(DARK_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
 
-  useEffect(() => {
-    const updateTheme = () => {
-      let resolvedTheme = theme;
+const readTheme = (): Theme => {
+  const saved = readStored("theme");
+  return saved === "light" || saved === "dark" ? saved : "system";
+};
 
-      if (theme === "system") {
-        resolvedTheme = window.matchMedia("(prefers-color-scheme: dark)")
-          .matches
-          ? "dark"
-          : "light";
-      }
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [theme, setThemeState] = useState<Theme>(readTheme);
+  const systemDark = useSyncExternalStore(followSystem, () => window.matchMedia(DARK_QUERY).matches);
+  const isDark = theme === "dark" || (theme === "system" && systemDark);
 
-      setIsDark(resolvedTheme === "dark");
-
-      // Remove all theme classes first
-      document.documentElement.classList.remove("dark", "light");
-
-      // Add the appropriate class
-      if (resolvedTheme === "light") {
-        document.documentElement.classList.add("light");
-      } else {
-        document.documentElement.classList.add("dark");
-      }
-
-      document.documentElement.setAttribute("data-theme", resolvedTheme);
-    };
-
-    updateTheme();
-
-    if (theme === "system") {
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const handleChange = () => updateTheme();
-      mediaQuery.addEventListener("change", handleChange);
-      return () => mediaQuery.removeEventListener("change", handleChange);
-    }
-  }, [theme]);
+  // Layout effect: the class is there before the children read the palette.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDark);
+    root.classList.toggle("light", !isDark);
+    root.dataset.theme = isDark ? "dark" : "light";
+  }, [isDark]);
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
-    localStorage.setItem("theme", newTheme);
+    writeStored("theme", newTheme);
   };
 
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme, isDark }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, setTheme, isDark }}>{children}</ThemeContext.Provider>;
 };
