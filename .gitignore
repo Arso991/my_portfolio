@@ -27,3 +27,6 @@ dist-ssr
 # Playwright
 test-results
 playwright-report
+
+# The approved prototype, kept outside the repository
+/prototype

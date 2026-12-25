@@ -60,4 +60,4 @@ Mettez `url: null` si le site n'est pas en ligne : aucun lien ne s'affiche.
 - `src/sections/` : les quatre parties de la page. Elles fonctionnent sans la 3D.
 - `src/scene/` : la 3D, avec Three.js. Elle se charge après le texte ; si elle échoue, une image la remplace.
 - `tests/` : les essais rapides, rangés comme `src/`. Aucun essai ne va dans `src/` ni dans `scripts/`.
-- `e2e/` : les essais dans Chrome. `parity.spec.ts` compare la 3D au prototype validé, image par image. Indiquez son dossier dans `PROTOTYPE_DIR` ; sans lui, ces essais sont ignorés.
+- `e2e/` : les essais dans Chrome. `parity.spec.ts` compare la 3D au prototype validé, image par image. Le prototype n'est pas dans ce dépôt : placez-le dans `prototype/`, ou indiquez son dossier dans `PROTOTYPE_DIR`. Sans lui, ces essais sont ignorés.
