@@ -112,6 +112,7 @@ export function Contact({ formRef }: { formRef: Ref<HTMLFormElement> }) {
             </a>
           </p>
         )}
+        <p>{t("place")}</p>
       </div>
 
       <form ref={formRef} noValidate onSubmit={submit} onInput={clearError}>

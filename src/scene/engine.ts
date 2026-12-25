@@ -16,8 +16,10 @@ export interface SceneOptions {
   /** Names of the layers, from top to bottom: texts, design, plan, base. */
   labels: HTMLElement[];
   reducedMotion: boolean;
-  /** Back in the method, which always tells the first project's story. */
-  onLeaveProjects(): void;
+  /** The project on show when the page opens. */
+  project: ProjectId;
+  /** The chosen project never arrived and the visitor has left: back to the last one on show. */
+  onBackTo(id: ProjectId): void;
   /** The graphics card gave up. */
   onLost(): void;
 }
@@ -68,7 +70,13 @@ const fontReady = (fonts: string) =>
 export async function createScene(options: SceneOptions): Promise<SceneHandle> {
   const { canvas, slots, method, labels, reducedMotion: calm } = options;
   const palette = readPalette();
-  const [first] = await Promise.all([loadSite(FIRST_PROJECT), fontReady(palette.font)]);
+  const [first] = await Promise.all([
+    loadSite(options.project).catch((error) => {
+      if (options.project === FIRST_PROJECT) throw error;
+      return loadSite(FIRST_PROJECT);
+    }),
+    fontReady(palette.font),
+  ]);
 
   const model = new Model(canvas, palette);
   model.addSite(first);
@@ -85,11 +93,12 @@ export async function createScene(options: SceneOptions): Promise<SceneHandle> {
   let born = 0;
 
   // The site on show, and the change under way.
-  let wanted: ProjectId = FIRST_PROJECT;
+  let wanted = first.id;
+  let onShow = first.id;
   let swap: { start: number; q: number; next: ProjectId | null; landing: boolean } | null = null;
   let missing = false; // the wanted project could not be loaded
   let absence = 0;
-  let left = false; // onLeaveProjects already said
+  let left = false; // onBackTo already said
 
   // The view, and the pose it started from.
   let view: View = "desktop";
@@ -109,6 +118,7 @@ export async function createScene(options: SceneOptions): Promise<SceneHandle> {
 
   function show(id: ProjectId) {
     model.show(id);
+    onShow = id;
     viewFrom = null;
     viewTime = 1;
     shown = null;
@@ -178,9 +188,9 @@ export async function createScene(options: SceneOptions): Promise<SceneHandle> {
     }
 
     if (out >= 0.02) left = false;
-    else if (wanted !== FIRST_PROJECT && !left) {
+    else if (missing && !left) {
       left = true;
-      options.onLeaveProjects();
+      options.onBackTo(onShow);
     }
 
     const gone = changeSite(now);
@@ -354,7 +364,7 @@ export async function createScene(options: SceneOptions): Promise<SceneHandle> {
 
   // ---------- start ----------
 
-  show(FIRST_PROJECT);
+  show(first.id);
   resize();
 
   let arriving = Promise.resolve();

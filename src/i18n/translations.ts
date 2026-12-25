@@ -80,6 +80,7 @@ const fr = {
   next2: "On échange pour bien comprendre votre besoin.",
   next3: "Vous recevez une proposition écrite, avec un prix.",
   directTitle: "Vous préférez écrire directement\u00a0?",
+  place: "Je travaille depuis Abomey-Calavi, au Bénin.",
 
   // Form
   kindLabel: "Vous voulez",
@@ -180,6 +181,7 @@ const en: Record<TextKey, string> = {
   next2: "We talk so that I understand what you need.",
   next3: "You receive a written proposal, with a price.",
   directTitle: "Would you rather write to me directly?",
+  place: "I work from Abomey-Calavi, in Benin.",
 
   kindLabel: "You want",
   kindSite: "A website",

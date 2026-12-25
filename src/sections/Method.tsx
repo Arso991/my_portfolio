@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { ModelSlot, type SceneState } from "../components/ModelSlot";
-import { FIRST_PROJECT } from "../data/projects";
+import type { ProjectId } from "../data/projects";
 import { useLanguage } from "../hooks/useLanguage";
 import type { TextKey } from "../i18n/translations";
 import { prefersReducedMotion } from "../lib/motion";
@@ -21,11 +21,12 @@ const measure = (section: HTMLElement) => {
 interface MethodProps {
   sectionRef: Ref<HTMLElement>;
   slotRef: Ref<HTMLDivElement>;
+  project: ProjectId;
   state: SceneState;
 }
 
 /** The section stays in place while the page scrolls through the four steps. */
-export function Method({ sectionRef, slotRef, state }: MethodProps) {
+export function Method({ sectionRef, slotRef, project, state }: MethodProps) {
   const { t } = useLanguage();
   const section = useRef<HTMLElement>(null);
   const list = useRef<HTMLOListElement>(null);
@@ -86,7 +87,7 @@ export function Method({ sectionRef, slotRef, state }: MethodProps) {
             ))}
           </ol>
         </div>
-        <ModelSlot ref={slotRef} label={t("methodModel")} project={FIRST_PROJECT} state={state} />
+        <ModelSlot ref={slotRef} label={t("methodModel")} project={project} state={state} />
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ beforeEach(() => {
 });
 
 test("l'étape en cours suit le défilement", () => {
-  renderPage(<Method sectionRef={null} slotRef={null} state="loading" />);
+  renderPage(<Method sectionRef={null} slotRef={null} project="tuk" state="loading" />);
   expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual([
     "On définit votre besoin",
     "Je dessine les écrans",
@@ -38,13 +38,18 @@ test("l'étape en cours suit le défilement", () => {
 
 test("ouvrir la page au milieu affiche tout de suite la bonne étape", () => {
   window.scrollY = 1700;
-  renderPage(<Method sectionRef={null} slotRef={null} state="loading" />);
+  renderPage(<Method sectionRef={null} slotRef={null} project="tuk" state="loading" />);
   expect(current()).toBe(1);
 });
 
 test("cliquer sur une étape y mène", async () => {
   const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-  renderPage(<Method sectionRef={null} slotRef={null} state="loading" />);
+  renderPage(<Method sectionRef={null} slotRef={null} project="tuk" state="loading" />);
   await userEvent.click(screen.getByRole("button", { name: "Je construis" }));
   expect(scrollTo).toHaveBeenCalledWith({ top: 900 + (2700 * 2.8) / 4, behavior: "smooth" });
+});
+
+test("sans 3D, la méthode montre le projet choisi", () => {
+  renderPage(<Method sectionRef={null} slotRef={null} project="esper" state="failed" />);
+  expect(screen.getByRole("img", { name: "Le site Esper, sur ordinateur" })).toBeTruthy();
 });

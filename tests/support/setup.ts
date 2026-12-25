@@ -13,4 +13,5 @@ afterEach(() => {
   document.documentElement.removeAttribute("class");
   document.documentElement.removeAttribute("data-theme");
   localStorage.clear();
+  sessionStorage.clear();
 });

@@ -14,6 +14,7 @@ test("l'adresse est cliquable, et rappelée si l'envoi échoue", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   renderPage(<Contact formRef={null} />);
   expect(screen.getByText("Vous préférez écrire directement ?", { exact: false })).toBeTruthy();
+  expect(screen.getByText("Je travaille depuis Abomey-Calavi, au Bénin.")).toBeTruthy();
   expect(screen.getByRole("link", { name: "arsene@exemple.com" }).getAttribute("href")).toBe(
     "mailto:arsene@exemple.com",
   );

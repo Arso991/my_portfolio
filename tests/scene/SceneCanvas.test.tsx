@@ -14,7 +14,7 @@ vi.mock("../../src/scene/engine", () => ({ createScene: vi.fn() }));
 vi.mock("../../src/scene/assets", () => ({ loadSite: vi.fn(async () => ({})) }));
 
 const create = vi.mocked(createScene);
-const on = { state: vi.fn(), error: vi.fn(), leave: vi.fn() };
+const on = { state: vi.fn(), error: vi.fn(), back: vi.fn() };
 const page = {} as { setTheme: (theme: "dark" | "light") => void; setLanguage: (language: "fr" | "en") => void };
 let scene: { [K in keyof SceneHandle]: ReturnType<typeof vi.fn> };
 
@@ -44,7 +44,7 @@ function Page({ project = "tuk", attempt = 0, view = "desktop" }: { project?: Pr
         view={view}
         onState={on.state}
         onProjectError={on.error}
-        onLeaveProjects={on.leave}
+        onBackTo={on.back}
       />
       <section ref={method}>
         <div ref={slot} />
@@ -172,4 +172,13 @@ test("en quittant la page, la 3D s'arrête", async () => {
   await ready();
   unmount();
   expect(scene.destroy).toHaveBeenCalledTimes(1);
+});
+
+test("la 3D démarre avec le projet déjà choisi, et sait revenir au dernier qui s'affichait", async () => {
+  renderPage(<Page project="calen" />);
+  await ready();
+  const options = create.mock.calls[0][0] as SceneOptions;
+  expect(options.project).toBe("calen");
+  options.onBackTo("tuk");
+  expect(on.back).toHaveBeenCalledWith("tuk");
 });

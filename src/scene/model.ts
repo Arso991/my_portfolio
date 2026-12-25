@@ -23,7 +23,6 @@ import {
   type Material,
   type MeshPhysicalMaterialParameters,
 } from "three";
-import { FIRST_PROJECT } from "../data/projects";
 import type { SiteAssets } from "./assets";
 import { edged, plain, slab, spread, toModel } from "./geometry";
 import { blend, clamp, lerp } from "./math";
@@ -289,8 +288,8 @@ export class Model {
     if (!next || next === this.site) return;
     if (this.site) {
       for (const { mesh } of this.site.parts) mesh.visible = false;
-      // Hidden sites give their images back to the graphics card, except the one the method needs again.
-      if (this.site.assets.id !== FIRST_PROJECT) this.site.textures.forEach((texture) => texture.dispose());
+      // Hidden sites give their images back to the graphics card.
+      this.site.textures.forEach((texture) => texture.dispose());
     }
     this.site = next;
     const { material } = this.phoneScreen;

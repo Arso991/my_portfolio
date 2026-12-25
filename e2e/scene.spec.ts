@@ -225,13 +225,81 @@ test("au repos, plus rien n'est dessiné", async ({ page }) => {
   expect(await draws()).toBeGreaterThan(before);
 });
 
-test("retour dans la méthode : le premier projet reprend sa place", async ({ page }) => {
+const isOpen = (page: Page, name: string) =>
+  expect(page.getByRole("button", { name, exact: true })).toHaveAttribute("aria-expanded", "true");
+
+async function homePicture(page: Page) {
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await parkMouse(page);
+  await settle(page, 2500);
+  return modelPicture(page);
+}
+
+test("le projet choisi reste sur le modèle, à l'accueil aussi, jusqu'à la fin de la visite", async ({ page, browser, baseURL }) => {
   await page.goto("/");
   await ready(page);
+  const first = await homePicture(page);
+
   await goToSection(page, "#projets");
-  await openProject(page, "Esper");
+  await openProject(page, "Calenpost");
   await settle(page);
   await goToStep(page, 2);
   await settle(page, 600);
-  await expect(page.getByRole("button", { name: "ChicTukTuk" })).toHaveAttribute("aria-expanded", "true");
+  await isOpen(page, "Calenpost");
+  const chosen = await homePicture(page);
+  expect(difference(first, chosen), "another project than the first").toBeGreaterThan(0.05);
+
+  // Reloading the page does not end the visit, and the first project is not loaded for nothing.
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(request.url()));
+  await page.reload();
+  await ready(page);
+  expect(difference(chosen, await homePicture(page))).toBeLessThan(0.02);
+  await isOpen(page, "Calenpost");
+  expect(asked.filter((url) => /projects\/tuk\/(level|text|phone)/.test(url))).toEqual([]);
+
+  const other = await browser.newContext({ baseURL, locale: "fr-FR" });
+  const visit = await other.newPage();
+  await visit.goto("/");
+  await isOpen(visit, "ChicTukTuk");
+  await other.close();
 });
+
+test("projet choisi dont les images n'arrivent pas : l'accueil montre le dernier qui s'affichait", async ({ page }) => {
+  await page.route(/projects\/esper\/(level|text|phone)/, (route) => route.abort());
+  await page.goto("/");
+  await ready(page);
+  await goToSection(page, "#projets");
+  await openProject(page, "Calenpost");
+  await settle(page);
+  const chosen = await homePicture(page);
+  await goToSection(page, "#projets");
+  await openProject(page, "Esper");
+  await expect(page.getByRole("status").first()).toHaveText("L'aperçu n'a pas pu être chargé.");
+  expect(difference(chosen, await homePicture(page))).toBeLessThan(0.02);
+  await isOpen(page, "Calenpost");
+});
+
+for (const [name, viewport] of Object.entries(SIZES)) {
+  test(`à l'accueil, chaque projet tient dans sa place, ${name}`, async ({ page }) => {
+    await countDraws(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    for (const [i, id] of ["calen", "aka", "whats", "esper"].entries()) {
+      await page.evaluate((chosen) => sessionStorage.setItem("project", chosen), id);
+      await page.reload();
+      await ready(page);
+      await isOpen(page, PROJECTS[i + 1]);
+      await atRest(page);
+      await expectInside(page, ".hero .slot");
+      const names = await page.locator(".labels span").evaluateAll((labels) =>
+        labels.map((label) => {
+          const { left, right, bottom } = label.getBoundingClientRect();
+          return left >= 0 && right <= innerWidth && bottom <= innerHeight && Number(getComputedStyle(label).opacity) > 0.9;
+        }),
+      );
+      expect(names, id).toEqual([true, true, true, true]);
+    }
+  });
+}

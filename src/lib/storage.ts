@@ -1,17 +1,20 @@
-// Browsers can block localStorage (strict private browsing): reading or writing then throws.
+// Browsers can block site data (strict private browsing): reading or writing then throws.
 
-export function readStored(key: string): string | null {
+/** localStorage lasts from one visit to the next, sessionStorage until the tab is closed. */
+type Area = "localStorage" | "sessionStorage";
+
+export function readStored(key: string, area: Area = "localStorage"): string | null {
   try {
-    return localStorage.getItem(key);
+    return window[area].getItem(key);
   } catch {
     return null;
   }
 }
 
-export function writeStored(key: string, value: string): void {
+export function writeStored(key: string, value: string, area: Area = "localStorage"): void {
   try {
-    localStorage.setItem(key, value);
+    window[area].setItem(key, value);
   } catch {
-    // The choice still applies to this visit; it just will not be remembered.
+    // The choice still applies to this page; it just will not be remembered.
   }
 }

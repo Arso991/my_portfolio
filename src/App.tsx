@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import type { SceneState } from "./components/ModelSlot";
-import { FIRST_PROJECT, type ProjectId, type View } from "./data/projects";
+import { FIRST_PROJECT, PROJECTS, type ProjectId, type View } from "./data/projects";
 import { useAnyVisible } from "./hooks/useAnyVisible";
 import { useLanguage } from "./hooks/useLanguage";
 import { Footer } from "./layouts/Footer";
 import { Header } from "./layouts/Header";
+import { readStored, writeStored } from "./lib/storage";
 import { LanguageProvider } from "./providers/LanguageProvider";
 import { ThemeProvider } from "./providers/ThemeProvider";
 import { Contact } from "./sections/Contact";
@@ -12,6 +13,12 @@ import { Hero } from "./sections/Hero";
 import { Method } from "./sections/Method";
 import { SceneCanvas } from "./scene/SceneCanvas";
 import { Projects } from "./sections/Projects";
+
+/** The project chosen earlier in this visit: a reload keeps it, a new visit starts from the first one. */
+const chosenProject = (): ProjectId => {
+  const chosen = readStored("project", "sessionStorage");
+  return PROJECTS.find(({ id }) => id === chosen)?.id ?? FIRST_PROJECT;
+};
 
 function Page() {
   // The two places that already invite to write: the header button steps aside for them.
@@ -25,7 +32,7 @@ function Page() {
   const projects = useRef<HTMLElement>(null);
   const projectsSlot = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
-  const [project, setProject] = useState<ProjectId>(FIRST_PROJECT);
+  const [project, setProject] = useState(chosenProject);
   const [attempt, setAttempt] = useState(0);
   const [missing, setMissing] = useState<ProjectId | null>(null);
   const [view, setView] = useState<View>("desktop");
@@ -33,6 +40,7 @@ function Page() {
 
   const openProject = (id: ProjectId) => {
     setProject(id);
+    writeStored("project", id, "sessionStorage");
     setAttempt((n) => n + 1);
     setMissing(null);
   };
@@ -49,11 +57,11 @@ function Page() {
         view={view}
         onState={setSceneState}
         onProjectError={setMissing}
-        onLeaveProjects={() => openProject(FIRST_PROJECT)}
+        onBackTo={openProject}
       />
       <main>
-        <Hero slotRef={heroSlot} ctaRef={heroCta} state={sceneState} />
-        <Method sectionRef={method} slotRef={methodSlot} state={sceneState} />
+        <Hero slotRef={heroSlot} ctaRef={heroCta} project={project} state={sceneState} />
+        <Method sectionRef={method} slotRef={methodSlot} project={project} state={sceneState} />
         <Projects
           sectionRef={projects}
           slotRef={projectsSlot}

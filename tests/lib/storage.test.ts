@@ -7,6 +7,12 @@ test("relit ce qui a été écrit", () => {
   expect(readStored("absent")).toBeNull();
 });
 
+test("ce qui vaut pour la visite n'est pas gardé pour la suivante", () => {
+  writeStored("project", "calen", "sessionStorage");
+  expect(readStored("project", "sessionStorage")).toBe("calen");
+  expect(readStored("project")).toBeNull();
+});
+
 test("ne lève jamais d'erreur quand le stockage est bloqué", () => {
   const blocked = () => {
     throw new DOMException("denied", "SecurityError");

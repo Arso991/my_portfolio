@@ -21,7 +21,8 @@ interface SceneCanvasProps {
   onState: (state: SceneState) => void;
   /** The project whose images did not arrive, null when all is well. */
   onProjectError: (id: ProjectId | null) => void;
-  onLeaveProjects: () => void;
+  /** The chosen project never arrived and the visitor has left: back to the last one on show. */
+  onBackTo: (id: ProjectId) => void;
 }
 
 /** The only link between React and the 3D scene. The scene draws behind the page, in the slots left for it. */
@@ -32,14 +33,15 @@ export function SceneCanvas({ slots, method, projects, project, attempt, view, .
   const labels = useRef<HTMLDivElement>(null);
   const [scene, setScene] = useState<SceneHandle | null>(null);
 
-  const leave = useEffectEvent(() => on.onLeaveProjects());
+  const backTo = useEffectEvent((id: ProjectId) => on.onBackTo(id));
   const readOptions = useEffectEvent((onLost: () => void) => ({
     canvas: canvas.current!,
     slots: { hero: slots.hero.current!, method: slots.method.current!, projects: slots.projects.current! },
     method: method.current!,
+    project,
     labels: [...labels.current!.children] as HTMLElement[],
     reducedMotion: prefersReducedMotion(),
-    onLeaveProjects: () => leave(),
+    onBackTo: (id: ProjectId) => backTo(id),
     onLost,
   }));
   const report = useEffectEvent((state: SceneState) => on.onState(state));
