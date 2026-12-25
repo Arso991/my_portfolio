@@ -1,0 +1,65 @@
+/* A list where one line is open at a time: the steps and the projects. */
+.acc {
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+}
+.acc li {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.acc li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 100%;
+  background: var(--c, var(--mark));
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.acc button {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 16px 0;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.acc button:hover,
+.acc .on button {
+  color: var(--ink);
+}
+.acc button:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: -2px;
+}
+.acc li > div {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.acc li p {
+  overflow: hidden;
+  color: var(--soft);
+  max-width: 34em;
+}
+.acc .on > div {
+  grid-template-rows: 1fr;
+}
+.acc li p::after {
+  content: "";
+  display: block;
+  height: 20px;
+}
+
+.acc li:not(.on) > div {
+  visibility: hidden;
+}

@@ -243,3 +243,8 @@ nav a:hover {
     animation: none !important;
   }
 }
+
+/* The header floats over the page: a section starts at the very top of the window. */
+section {
+  scroll-margin-top: -72px;
+}

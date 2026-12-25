@@ -1,0 +1,95 @@
+.method {
+  height: 400svh;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: 72px var(--pad) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.3fr);
+  gap: 5vw;
+  align-items: center;
+}
+.pin .slot {
+  height: calc(100svh - 190px);
+}
+
+.steps {
+  counter-reset: s;
+}
+/* each step wears the colour of the layer it adds; the labels on the model repeat it */
+.steps li:nth-child(1),
+.labels span:nth-child(3) {
+  --c: var(--pop);
+  --ct: var(--night);
+}
+.steps li:nth-child(2),
+.labels span:nth-child(2) {
+  --c: var(--x1);
+  --ct: var(--night);
+}
+.steps li:nth-child(3),
+.labels span:nth-child(1) {
+  --c: var(--main);
+  --ct: #fff;
+}
+.steps li:nth-child(4),
+.labels span:nth-child(4) {
+  --c: var(--x2);
+  --ct: var(--night);
+}
+.steps button::before {
+  counter-increment: s;
+  content: counter(s);
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 14px;
+  border-radius: 9px;
+  background: var(--c);
+  color: var(--ct);
+  font-size: 17px;
+  line-height: 1;
+}
+.steps li p {
+  padding-left: 46px;
+}
+
+@media (max-width: 860px) {
+  .pin {
+    padding: 76px var(--pad) 22px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .pin .slot {
+    height: 100%;
+    grid-row: 1;
+  }
+  .pin .text {
+    grid-row: 2;
+    min-height: 262px;
+  }
+  .steps {
+    margin-top: 14px;
+    border: 0;
+  }
+  .steps li {
+    border-bottom: 0;
+  }
+  /* one step at a time: the others leave the keyboard order too */
+  .steps li:not(.on) {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .steps .on::before {
+    bottom: auto;
+    top: 0;
+  }
+  .steps button {
+    padding: 14px 0 6px;
+  }
+}

@@ -1,0 +1,20 @@
+import { screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { renderPage } from "../test/render";
+import { ModelSlot } from "./ModelSlot";
+
+test("pendant le chargement, l'emplacement est réservé et vide", () => {
+  const { container } = renderPage(<ModelSlot label="Un site" project="tuk" state="loading" />);
+  expect(screen.getByRole("img", { name: "Un site" })).toBeTruthy();
+  expect(container.querySelector("img")).toBeNull();
+});
+
+test("sans 3D, l'image du projet prend la place", () => {
+  renderPage(<ModelSlot label="Un site" project="calen" state="failed" />);
+  expect(screen.getByRole("img", { name: "Un site" }).getAttribute("src")).toBe("/projects/calen/flat.webp");
+});
+
+test("une erreur s'affiche en clair", () => {
+  renderPage(<ModelSlot label="Un site" project="tuk" state="ready" error="L'aperçu n'a pas pu être chargé." />);
+  expect(screen.getByRole("status").textContent).toBe("L'aperçu n'a pas pu être chargé.");
+});

@@ -1,0 +1,33 @@
+/* The place kept for the 3D model, and what replaces it. */
+.slot {
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.slot.held {
+  cursor: grabbing;
+}
+.slot[data-state="failed"] {
+  cursor: auto;
+}
+.slot > span {
+  display: block;
+  height: 100%;
+}
+.slot > p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--soft);
+}
+.flat {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+

@@ -4,4 +4,8 @@
 @import "@fontsource/unbounded/600.css";
 @import "@fontsource-variable/onest";
 @import "./styles/base.css";
+@import "./styles/accordion.css";
+@import "./styles/model.css";
 @import "./styles/header.css";
+@import "./styles/hero.css";
+@import "./styles/method.css";
