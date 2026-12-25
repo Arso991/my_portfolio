@@ -43,11 +43,17 @@
   background: var(--c);
 }
 
+/* On small computers, the longest name takes two lines rather than leave the window. */
+@media (max-width: 1400px) {
+  .labels span {
+    white-space: normal;
+    width: 146px;
+  }
+}
 @media (max-width: 860px) {
   .labels span {
     font-size: 13px;
     padding-left: 38px;
-    white-space: normal;
     width: 122px;
   }
   .labels span::before {

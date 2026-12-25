@@ -9,7 +9,8 @@ const LETTERS = [
   "M395.4 86.1L397.3 123.9Q397.4 125.3 390.5 126.0Q383.5 126.7 376.1 126.7Q368.7 126.6 366.5 125.9Q364.3 125.2 364.3 123.6L362.2 84.6Q361.9 79.0 361.4 77.3Q360.9 75.6 360.4 74.2Q359.5 71.9 357.3 71.9Q353.8 71.9 354.0 75.2L356.5 123.6Q356.6 125.0 349.7 125.7Q342.8 126.5 335.4 126.5Q328.0 126.6 325.8 125.9Q323.5 125.2 323.4 123.6L320.3 63.1Q320.1 60.5 327.1 57.9Q334.0 55.3 341.8 55.3Q349.7 55.3 350.9 59.8L352.3 65.2L353.1 65.2Q356.3 58.1 364.9 55.3Q368.3 54.2 372.6 54.3Q385.0 54.4 389.8 61.9Q394.5 69.4 395.4 86.1Z",
   "M434.9 95.7Q433.9 104.6 442.4 105.4Q447.3 106.0 455.5 103.4Q463.8 100.9 464.2 101.0Q466.8 101.3 470.2 109.5Q473.6 117.7 473.2 121.3Q472.6 126.6 461.5 128.2Q450.3 129.8 439.9 128.7Q429.5 127.6 422.6 124.8Q415.8 121.9 411.6 118.7Q407.5 115.4 404.5 111.2Q401.6 107.0 400.3 103.4Q399.0 99.8 398.5 95.6Q397.7 89.4 398.4 83.1Q401.0 58.5 414.9 51.3Q421.8 47.7 429.9 47.1Q438.0 46.1 448.8 47.2Q483.2 50.8 480.7 74.8Q478.0 100.2 439.4 96.2ZM436.7 75.8L435.7 84.8Q439.7 85.2 442.5 82.3Q445.4 79.5 445.9 75.0Q446.7 66.8 442.5 66.4Q437.7 65.9 436.7 75.8Z",
 ];
-const CURSOR = '<path id="ID-cu" d="M0 0L0 39L9.6 30.4L16.4 45.6L24.6 42L17.8 27.2L30.6 26.4Z" transform="translate(251.4 -1.6) rotate(-8) scale(1.22)"/>';
+const cursorAt = (x: number, y: number, scale: number) =>
+  `<path id="ID-cu" d="M0 0L0 39L9.6 30.4L16.4 45.6L24.6 42L17.8 27.2L30.6 26.4Z" transform="translate(${x} ${y}) rotate(-8) scale(${scale})"/>`;
 
 export interface LogoColors {
   fill: string;
@@ -20,12 +21,26 @@ export interface LogoColors {
 }
 
 /** SVG source of the logo. Colours can be CSS variables; `id` keeps two logos on one page apart. */
-export function logoSvg({ fill, dark, light, edge, cursor }: LogoColors, id = "logo", attributes = ""): string {
+export const logoSvg = (colors: LogoColors, id = "logo", attributes = "") =>
+  draw(LETTERS, cursorAt(251.4, -1.6, 1.22), "0 -27 499 189", colors, id, attributes);
+
+/** The "A" and the pointer, larger, on a square: browser tab and home screen. */
+export const iconSvg = (colors: LogoColors) =>
+  draw(LETTERS.slice(0, 1), cursorAt(86, 70, 1.5), "0 4 160 160", colors, "icon", "");
+
+function draw(
+  shapes: string[],
+  pointerShape: string,
+  viewBox: string,
+  { fill, dark, light, edge, cursor }: LogoColors,
+  id: string,
+  attributes: string,
+): string {
   const shape = (part: string, more = "") => `<use href="#ID-${part}"${more}/>`;
-  const every = LETTERS.map((_, i) => shape(`l${i}`)).join("") + shape("cu");
+  const every = shapes.map((_, i) => shape(`l${i}`)).join("") + shape("cu");
   const round = 'stroke-linejoin="round"';
 
-  const defs = LETTERS.map(
+  const defs = shapes.map(
     (d, i) =>
       `<path id="ID-l${i}" d="${d}"/>` +
       `<mask id="ID-m${i}">${shape(`l${i}`, ' fill="#fff" stroke="#000" stroke-width="13"')}</mask>` +
@@ -37,7 +52,7 @@ export function logoSvg({ fill, dark, light, edge, cursor }: LogoColors, id = "l
     `<g style="fill:${color};stroke:${color}" stroke-width="${width}" ${round} transform="translate(0 ${y})">${every}</g>`;
   const depth = [0, 5, 10].map((y) => block("#fff", 28, y)).join("") + [10, 7, 4, 0].map((y) => block(edge, 15, y)).join("");
 
-  const letters = LETTERS.map((_, i) => {
+  const letters = shapes.map((_, i) => {
     const l = `l${i}`;
     return (
       `<g class="lt" style="--i:${i}">` +
@@ -51,6 +66,6 @@ export function logoSvg({ fill, dark, light, edge, cursor }: LogoColors, id = "l
   }).join("");
 
   const pointer = shape("cu", ` class="cur" style="fill:${cursor};stroke:${edge}" stroke-width="9" ${round} paint-order="stroke"`);
-  const body = `<defs>${defs}${CURSOR}</defs>${depth}${letters}${pointer}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -27 499 189" ${attributes}>${body}</svg>`.replaceAll("ID-", `${id}-`);
+  const body = `<defs>${defs}${pointerShape}</defs>${depth}${letters}${pointer}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" ${attributes}>${body}</svg>`.replaceAll("ID-", `${id}-`);
 }

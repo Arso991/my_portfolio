@@ -220,7 +220,7 @@ export async function createScene(options: SceneOptions): Promise<SceneHandle> {
         if (view === "exploded") pose.tag = t * ramp(viewTime, 0.7, 1);
         // Leave room for the labels.
         const share = view === "exploded" ? e : leftExploded ? 1 - e : 0;
-        const room = (width <= 860 ? 96 : 60) * t * share;
+        const room = (width <= 860 ? 96 : width <= 1100 ? 110 : 60) * t * share;
         box = { ...box, x: box.x - room / 2, w: box.w - room };
       }
 

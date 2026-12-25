@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
+  atRest,
   countDraws,
   difference,
   goToSection,
@@ -160,6 +161,47 @@ test("téléphone tourné pendant la méthode : rien ne déborde", async ({ page
   });
   expect(scroll).toBe(client);
   await expectInside(page, ".method .slot");
+});
+
+/** Right edge of each layer name on show, and where the window ends. */
+const layerNames = (page: Page) =>
+  page.locator(".labels span").evaluateAll((names) =>
+    names.filter((name) => getComputedStyle(name).opacity === "1").map((name) => name.getBoundingClientRect().toJSON()),
+  );
+
+test("fenêtre redimensionnée : les noms des couches suivent le modèle", async ({ page }) => {
+  await countDraws(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await ready(page);
+  await atRest(page);
+  const before = await layerNames(page);
+  expect(before).toHaveLength(4);
+  for (const size of [{ width: 1536, height: 730 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(size);
+    await atRest(page);
+  }
+  expect(await layerNames(page)).toEqual(before);
+});
+
+test("noms des couches entiers à toutes les largeurs, accueil et vue éclatée", async ({ page }) => {
+  await countDraws(page);
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Vue éclatée" }).click();
+  const cut: string[] = [];
+  for (const [width, height] of [[1440, 900], [1366, 700], [1280, 800], [1024, 768], [900, 700], [820, 1180], [360, 640]]) {
+    await page.setViewportSize({ width, height });
+    for (const section of ["#accueil", "#projets"]) {
+      await goToSection(page, section);
+      await atRest(page);
+      const names = await layerNames(page);
+      if (names.length !== 4) cut.push(`${width} ${section} : ${names.length} noms`);
+      const right = Math.max(...names.map((name) => name.right));
+      if (right > width) cut.push(`${width} ${section} : ${Math.round(right - width)} px`);
+    }
+  }
+  expect(cut).toEqual([]);
 });
 
 test("au repos, plus rien n'est dessiné", async ({ page }) => {

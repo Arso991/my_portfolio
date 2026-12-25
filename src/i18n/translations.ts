@@ -112,7 +112,7 @@ const en: Record<TextKey, string> = {
   mainNav: "Main navigation",
   navMethod: "How it works",
   navProjects: "Projects",
-  contactCta: "Tell me about your project",
+  contactCta: "Discuss your project",
   darkTheme: "Dark version",
 
   heroTitle: "I design and build your website or your app.",

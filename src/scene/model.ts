@@ -336,6 +336,7 @@ export class Model {
     camera.near = 100;
     camera.far = camera.position.z * 2 + 2000;
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(); // the labels are placed before the next picture is drawn
   }
 
   /**

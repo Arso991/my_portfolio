@@ -7,6 +7,8 @@
   align-items: center;
 }
 .hero .text {
+  position: relative;
+  z-index: 1; /* on phones the slot starts under the last link: the link must win */
   padding-bottom: 5vh;
 }
 .hero p {
