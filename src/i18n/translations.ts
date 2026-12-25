@@ -21,6 +21,11 @@ const fr = {
   layerDesign: "Design",
   layerPlan: "Plan",
   layerBase: "Fondations",
+  planHeading: "Titre",
+  planForm: "Formulaire",
+  plateDomain: "Nom de domaine",
+  plateHosting: "Hébergement",
+  plateSecurity: "Sécurité",
 
   // Method
   methodTitle: "Votre projet en quatre étapes",
@@ -119,6 +124,11 @@ const en: Record<TextKey, string> = {
   layerDesign: "Design",
   layerPlan: "Plan",
   layerBase: "Foundations",
+  planHeading: "Heading",
+  planForm: "Form",
+  plateDomain: "Domain name",
+  plateHosting: "Hosting",
+  plateSecurity: "Security",
 
   methodTitle: "Your project in four steps",
   methodModel: "The website comes together layer by layer as the steps go by",

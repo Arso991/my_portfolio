@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { LanguageContext } from "../contexts/LanguageContext";
 import { translations, type Language, type TextKey } from "../i18n/translations";
 import { readStored, writeStored } from "../lib/storage";
@@ -10,7 +10,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const t = (key: TextKey) => translations[language][key];
 
-  useEffect(() => {
+  // Layout effect: the 3D scene reads the language from <html lang> just after.
+  useLayoutEffect(() => {
     document.documentElement.lang = language;
     document.title = translations[language].documentTitle;
   }, [language]);
