@@ -1,5 +1,7 @@
 export type ProjectId = "tuk" | "calen" | "aka" | "whats" | "esper";
 
+export type View = "desktop" | "phone" | "exploded";
+
 export interface Project {
   id: ProjectId;
   name: string;

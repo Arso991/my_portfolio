@@ -6,6 +6,8 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: "jsdom",
+      pool: "vmThreads",
+      maxWorkers: 4,
       include: ["src/**/*.test.{ts,tsx}"],
       setupFiles: ["src/test/setup.ts"],
       restoreMocks: true,

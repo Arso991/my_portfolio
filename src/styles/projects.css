@@ -1,0 +1,162 @@
+.projects {
+  min-height: 100svh;
+  padding: 110px var(--pad) 90px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.4fr);
+  gap: 5vw;
+  align-items: center;
+}
+.project-list {
+  min-height: 512px;
+}
+.project-list img {
+  flex: none;
+  width: 64px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.project-list button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 34px 11px 0;
+  position: relative;
+}
+.project-list button::before,
+.project-list button::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.45s var(--ease);
+}
+.project-list button::after {
+  transform: rotate(90deg);
+}
+.project-list .on button::after {
+  transform: rotate(0);
+}
+.project-list .on button::before {
+  transform: rotate(180deg);
+}
+.project-list .on::before {
+  transform: none;
+}
+.project-list li > div > div {
+  overflow: hidden;
+}
+.project-list li p::after {
+  content: none;
+}
+.project-list li p {
+  margin-bottom: 10px;
+}
+.project-list li p:last-child {
+  margin-bottom: 18px;
+}
+.project-list .link {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 0;
+}
+.also {
+  margin-top: 20px;
+  color: var(--soft);
+}
+.also a {
+  text-decoration: underline;
+  color: var(--ink);
+  text-underline-offset: 4px;
+  transition: color 0.25s;
+}
+.also a:hover {
+  color: var(--mark);
+}
+.view .slot {
+  height: min(62svh, 620px);
+}
+
+/* view switch: one tile slides under the chosen view */
+.modes {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 26px auto 0;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--wash);
+}
+.modes::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: var(--w, 0);
+  transform: translateX(var(--l, 4px));
+  border-radius: 9px;
+  background: var(--thumb);
+  box-shadow:
+    0 1px 3px #0e0f1230,
+    0 0 0 1px #0e0f120d;
+  transition:
+    transform 0.5s var(--ease),
+    width 0.5s var(--ease);
+}
+.modes button {
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--soft);
+  font: 500 16px/1.2 var(--font);
+  letter-spacing: -0.01em;
+  min-height: 44px;
+  padding: 0 20px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.modes button:hover,
+.modes [aria-pressed="true"] {
+  color: var(--ink);
+}
+.modes button:focus-visible {
+  outline-offset: -3px;
+}
+
+
+@media (max-width: 860px) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 88px var(--pad) 72px;
+    gap: 36px;
+  }
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin-top: 20px;
+  }
+  .project-list .on {
+    order: -1;
+  }
+  .view {
+    grid-row: 1;
+  }
+  .view .slot {
+    height: 46svh;
+  }
+  .modes button {
+    padding: 0 13px;
+    font-size: 15px;
+  }
+}

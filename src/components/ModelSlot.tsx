@@ -9,6 +9,7 @@ interface ModelSlotProps {
   label: string;
   project: ProjectId;
   state: SceneState;
+  /** Said aloud when it appears: pass "" while all is well, so that screen readers watch the line. */
   error?: string;
 }
 
@@ -21,7 +22,7 @@ export function ModelSlot({ ref, label, project, state, error }: ModelSlotProps)
       ) : (
         <span role="img" aria-label={label} />
       )}
-      {error && <p role="status">{error}</p>}
+      {error !== undefined && <p role="status">{error}</p>}
     </div>
   );
 }
