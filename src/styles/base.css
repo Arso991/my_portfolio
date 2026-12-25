@@ -22,8 +22,8 @@
 :root {
   color-scheme: light;
   /* Unbounded for titles, Onest for reading */
-  --head: Unbounded, sans-serif;
-  --font: "Onest Variable", "Helvetica Neue", Arial, sans-serif;
+  --head: Unbounded, "Title Arial", "Title Roboto", sans-serif;
+  --font: "Onest Variable", "Text Arial", "Text Roboto", "Helvetica Neue", Arial, sans-serif;
   --main: #0a7f7d;
   --pop: #ffb22e;
   --x1: #ff7657;

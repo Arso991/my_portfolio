@@ -75,3 +75,47 @@ test("sur téléphone, un lecteur d'écran trouve les quatre étapes, et le clav
     expect((await open.boundingBox())!.height).toBeGreaterThan(80);
   }
 });
+
+test("au doigt, sur le modèle : deux doigts agrandissent la page, un seul le fait tourner", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    await ready(page);
+    const slot = page.locator(".hero .slot");
+    const box = (await slot.boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    const session = await context.newCDPSession(page);
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", ...points: [number, number][]) =>
+      session.send("Input.dispatchTouchEvent", { type, touchPoints: points.map(([px, py], id) => ({ x: px, y: py, id })) });
+
+    await touch("touchStart", [x - 60, y]);
+    for (let i = 1; i <= 8; i++) await touch("touchMove", [x - 60 + i * 12, y]);
+    await expect(slot, "one finger keeps the model in hand").toHaveClass(/held/);
+    await touch("touchEnd");
+    await expect(slot).not.toHaveClass(/held/);
+
+    await touch("touchStart", [x - 20, y], [x + 20, y]);
+    for (let i = 1; i <= 10; i++) await touch("touchMove", [x - 20 - i * 6, y], [x + 20 + i * 6, y]);
+    await touch("touchEnd");
+    await expect.poll(() => page.evaluate(() => visualViewport!.scale)).toBeGreaterThan(1.2);
+    await expect(slot).not.toHaveClass(/held/);
+  } finally {
+    await context.close();
+  }
+});
+
+test("polices en retard : la 3D attend la vraie police avant d'écrire sur le modèle", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/onest-latin-wght*.woff2", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.waitForResponse("**/projects/tuk/phone.webp");
+  await page.waitForTimeout(1000); // the scene gives the font three seconds
+  await expect(page.locator(".hero .slot")).toHaveAttribute("data-state", "loading");
+  release();
+  await ready(page);
+});

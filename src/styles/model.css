@@ -2,7 +2,7 @@
 .slot {
   position: relative;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom; /* one finger up or down scrolls, two fingers zoom, one sideways turns the model */
   -webkit-user-select: none;
   user-select: none;
 }

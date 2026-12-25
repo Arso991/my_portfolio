@@ -3,6 +3,7 @@
 @import "tailwindcss/utilities" layer(utilities);
 @import "@fontsource/unbounded/600.css";
 @import "@fontsource-variable/onest";
+@import "./styles/fonts.css";
 @import "./styles/base.css";
 @import "./styles/accordion.css";
 @import "./styles/model.css";

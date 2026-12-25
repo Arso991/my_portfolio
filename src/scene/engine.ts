@@ -55,10 +55,13 @@ const mixBox = (a: Box, b: Box, t: number): Box => ({
 /** Where `ramp(t, 0, 1)` equals q. */
 const unramp = (q: number) => 0.5 - Math.sin(Math.asin(1 - 2 * q) / 3);
 
-/** The canvases need the real font: without it they would keep the replacement for ever. */
-const fontReady = (font: string) =>
+/**
+ * The canvases need the real font: without it they would keep the replacement for ever.
+ * Only the first of the list is awaited: a replacement missing from the device would end the wait.
+ */
+const fontReady = (fonts: string) =>
   Promise.race([
-    document.fonts.load(`600 30px ${font}`),
+    document.fonts.load(`600 30px ${fonts.split(",")[0]}`),
     new Promise((resolve) => setTimeout(resolve, 3000)),
   ]).catch(() => {});
 

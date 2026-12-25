@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { ready } from "./helpers";
 
-const WIDTHS = [360, 390, 820, 1440, 1920];
+const WIDTHS = [320, 360, 390, 820, 1440, 1920];
 const LANGUAGES = ["fr", "en"] as const;
 
 const without3D = (page: Page) => page.route("**/assets/engine-*.js", (route) => route.abort());
@@ -40,6 +40,57 @@ test.describe("rien ne déborde, rien n'est coupé", () => {
       });
     }
   }
+});
+
+test("sur les plus petits téléphones, le logo et le bouton du haut ne se touchent pas", async ({ page }) => {
+  await without3D(page);
+  const gaps: Record<string, number> = {};
+  for (const language of LANGUAGES) {
+    await page.goto("/");
+    await page.evaluate((l) => localStorage.setItem("language", l), language);
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 335, 350, 351, 360, 380]) {
+      await page.setViewportSize({ width, height: 640 });
+      gaps[`${width} px, ${language}`] = await page.evaluate(() => {
+        const side = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+        return Math.round(side("header .btn").left - side("header .name svg").right);
+      });
+    }
+  }
+  expect(Object.entries(gaps).filter(([, gap]) => gap < 8)).toEqual([]);
+});
+
+test("polices en retard : rien ne bouge dans l'accueil quand elles arrivent", async ({ page }) => {
+  await without3D(page);
+  const moved: string[] = [];
+  for (const language of LANGUAGES) {
+    for (const width of [360, 390, 412, 430, 820, 1440]) {
+      let release = () => {};
+      const held = new Promise<void>((resolve) => (release = resolve));
+      await page.route("**/*.woff2", async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/", { waitUntil: "commit" });
+      await page.evaluate((l) => localStorage.setItem("language", l), language);
+      await page.goto("/", { waitUntil: "commit" });
+      await expect(page.locator("html")).toHaveAttribute("lang", language);
+      const cta = page.locator(".hero .btn");
+      const loaded = () => page.evaluate(() => document.fonts.check("600 30px Unbounded") && document.fonts.check('30px "Onest Variable"'));
+      await expect(cta).toBeVisible();
+      expect(await loaded(), "the fonts must really be late").toBe(false);
+      const before = (await cta.boundingBox())!.y;
+      release();
+      await expect.poll(loaded).toBe(true);
+      const after = (await cta.boundingBox())!.y;
+      if (Math.abs(after - before) > 1) moved.push(`${width} px, ${language} : ${Math.round(after - before)} px`);
+      await page.unroute("**/*.woff2");
+    }
+  }
+  expect(moved).toEqual([]);
 });
 
 for (const theme of ["light", "dark"] as const) {

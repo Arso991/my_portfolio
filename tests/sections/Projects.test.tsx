@@ -73,7 +73,7 @@ test("sans 3D, l'image suit le projet ouvert et les vues disparaissent", async (
   renderPage(<Section state="failed" />);
   expect(screen.queryByRole("group")).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "Esper" }));
-  const image = screen.getByRole("img", { name: "Le projet choisi, sur ordinateur et sur téléphone" });
+  const image = screen.getByRole("img", { name: "Le site Esper, sur ordinateur" });
   expect(image.getAttribute("src")).toBe("/projects/esper/flat.webp");
 });
 
